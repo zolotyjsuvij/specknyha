@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Золотий Сувій · «Це ти чи не ти?» — Тренажери та Конструктор</title>
+<style>
+  :root {
+    --bg: #FDF8EC;
+    --card: #FFFDF7;
+    --emerald: #1E4D3B;
+    --emerald-dark: #133326;
+    --bronze: #9E6B1E;
+    --gold: #C99A4B;
+    --gold-light: #F3E5C3;
+    --mint: #F2F7F4;
+    --ink: #22201B;
+    --muted: #585247;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 16px 14px 48px;
+    background: radial-gradient(circle at top, #FFFDF7 0%, #F4E7C8 100%);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 4px double var(--gold);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(42, 34, 20, 0.13);
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    color: var(--bg);
+    padding: 26px 20px 22px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .kicker {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #E8C987;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(23px, 3.8vw, 34px);
+    color: #FFFDF7;
+  }
+
+  header p {
+    margin: 0 auto;
+    max-width: 720px;
+    font-size: 14.5px;
+    color: #DCE9E2;
+  }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .mode-pill {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(244, 213, 141, 0.75);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FDF8EC;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+
+  .mode-pill:hover { background: rgba(244, 213, 141, 0.28); }
+  .mode-pill.active-mode {
+    background: #F4D58D;
+    color: #133326;
+    border-color: #F4D58D;
+  }
+
+  .content { padding: 22px 22px 28px; }
+
+  .featured-tool {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    color: var(--bg);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 22px rgba(30, 77, 59, 0.18);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .featured-tool:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(30, 77, 59, 0.28);
+  }
+
+  .featured-info { flex: 1 1 360px; }
+
+  .featured-badge {
+    display: inline-block;
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: rgba(201, 154, 75, 0.26);
+    border: 1px solid #E8C987;
+    color: #F5D590;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .featured-info h2 {
+    margin: 0 0 7px;
+    font-size: clamp(19px, 2.5vw, 24px);
+    color: #FFFDF7;
+  }
+
+  .featured-info p {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    color: #DCE9E2;
+  }
+
+  .featured-cta {
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #E8C987, #C99A4B);
+    color: #1D150A;
+    padding: 12px 20px;
+    border-radius: 10px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  }
+
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--emerald);
+    text-align: center;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .tools-grid { grid-template-columns: 1fr; }
+  }
+
+  .tool-card {
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--emerald);
+    box-shadow: 0 8px 18px rgba(30, 77, 59, 0.12);
+  }
+
+  .tool-tag {
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--bronze);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .tool-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--emerald); }
+  .tool-card p { margin: 0 0 14px; font-family: system-ui, sans-serif; font-size: 13.5px; color: var(--muted); }
+
+  .tool-foot {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--emerald);
+    border-top: 1px dashed var(--gold-light);
+    padding-top: 9px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .info-strip {
+    background: var(--mint);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .info-strip strong { color: var(--emerald); }
+
+  body.theme-kids {
+    background: radial-gradient(circle at top, #FFFDF4 0%, #F7E8C6 100%);
+  }
+  body.theme-kids header {
+    background: linear-gradient(135deg, #216347 0%, #2D7D58 55%, #1E563D 100%);
+    border-bottom: 4px solid #E8B84B;
+  }
+  body.theme-kids .tool-card { border-radius: 18px; }
+
+  body.theme-teen {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: #ECF2EF;
+    color: #0F172A;
+  }
+  body.theme-teen .shell {
+    background: #FFFFFF;
+    border: 1.5px solid #C8D7D0;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(13, 35, 27, 0.08);
+  }
+  body.theme-teen header {
+    background: linear-gradient(135deg, #0D231B 0%, #15392C 60%, #1E4D3B 100%);
+    border-bottom: 3px solid #2E9B63;
+  }
+  body.theme-teen .featured-tool {
+    background: linear-gradient(135deg, #0D231B 0%, #173F30 100%);
+    border: 1.5px solid #2E9B63;
+  }
+  body.theme-teen .tool-card {
+    background: #F8FAF9;
+    border: 1.5px solid #C8D7D0;
+  }
+  body.theme-teen .tool-card:hover {
+    background: #FFFFFF;
+    border-color: #15392C;
+  }
+  body.theme-teen .info-strip {
+    background: #F4F8F6;
+    border-color: #C8D7D0;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 8px 6px 36px; }
+    .content { padding: 14px 12px 22px; }
+    .featured-tool { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="kicker">Освітньо-правова серія «Золотий Сувій» · Спецкнига А</div>
+    <h1>«Це ти чи не ти?» · 10 Золотих Ключів Господаря</h1>
+    <p id="heroDesc">Інтерактивний простір учня: 10 правових розслідувань, «Рентген договору», конструктор документів та три тренажери-навігатори</p>
+    <div class="mode-bar">
+      <button type="button" id="btnThemeKids" class="mode-pill" onclick="setStudentTheme('kids')">🌿 6–9 р. · Лісове Містечко</button>
+      <button type="button" id="btnThemeTeen" class="mode-pill active-mode" onclick="setStudentTheme('teen')">⚡ 10–16+ р. · Детективний штаб</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <a class="featured-tool" href="konstruktor_v7.html">
+      <div class="featured-info">
+        <span class="featured-badge">Головний тренажер · 10 Золотих Ключів + Рентген договору</span>
+        <h2>🗝️ Квест «Це ти чи не ти?» та Конструктор</h2>
+        <p>Пройди 10 розслідувань проти пасток «Бюро Зручних Паперів», перевір договори в «Рентгені», створи чисту двоколонкову заяву (ДСТУ 4163:2020 · PDF A4), формулу «Цільового замка», «Слово-місток», «Призначення платежу» та перевір довіреність.</p>
+      </div>
+      <span class="featured-cta">Почати розслідування →</span>
+    </a>
+
+    <h2 class="section-title">Додаткові тренажери-навігатори для закріплення</h2>
+
+    <div class="tools-grid">
+      <a class="tool-card" href="trenazher_navigator_1.html">
+        <div>
+          <div class="tool-tag">Навігатор № 1</div>
+          <h3>Людина, Документи і Довіреність</h3>
+          <p>Практичні ситуації про ролі й документи-інструменти, заяви вільної форми, форми правочинів та реквізити довіреності.</p>
+        </div>
+        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+      </a>
+
+      <a class="tool-card" href="trenazher_navigator_2.html">
+        <div>
+          <div class="tool-tag">Навігатор № 2</div>
+          <h3>Архітектура Переговорів та Договору</h3>
+          <p>Оферта, акцепт, істотні умови угоди та захист від недобросовісних пунктів і нав’язаних підписок.</p>
+        </div>
+        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+      </a>
+
+      <a class="tool-card" href="trenazher_navigator_3.html">
+        <div>
+          <div class="tool-tag">Навігатор № 3</div>
+          <h3>Докази, Адмінпроцедура та Суд</h3>
+          <p>Фіксація доказів у перші хвилини, право бути вислуханим та оскарження постанов за КУпАП, ЦПК і КАСУ.</p>
+        </div>
+        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+      </a>
+    </div>
+
+    <div class="info-strip">
+      <strong>Принцип «Завжди є вихід»:</strong> тут не ставлять «двійок» — кожне завдання вчить спокійно читати документи перед підписом і знаходити законне рішення у складній ситуації.
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const THEME_KEY = 'zs_student_theme';
+
+  function applyTheme(mode) {
+    const isKids = mode === 'kids';
+    document.body.classList.remove('theme-kids', 'theme-teen');
+    document.body.classList.add(isKids ? 'theme-kids' : 'theme-teen');
+    document.getElementById('btnThemeKids').classList.toggle('active-mode', isKids);
+    document.getElementById('btnThemeTeen').classList.toggle('active-mode', !isKids);
+    document.getElementById('heroDesc').textContent = isKids
+      ? 'Допоможи героям Лісового Містечка закрити 10 хитрих пасток, зібрати всі Золоті Ключі та навчитися захищати свої права!'
+      : 'Інтерактивний простір учня: 10 правових розслідувань, «Рентген договору», конструктор документів та три тренажери-навігатори';
+    try { localStorage.setItem(THEME_KEY, isKids ? 'kids' : 'teen'); } catch (e) {}
+  }
+
+  window.setStudentTheme = function(mode) { applyTheme(mode); };
+
+  let savedTheme = 'teen';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'teen'; } catch (e) {}
+  applyTheme(savedTheme);
+})();
+</script>
+</body>
+</html>
