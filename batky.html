@@ -257,7 +257,7 @@
     <div class="header-inner">
       <div>
         <h1>👨‍👩‍👧 Золотий Сувій · Сімейний простір для батьків</h1>
-        <p>Карта розуміння дитини без оцінок, приватний «Рентген договору» та 6 живих скелетів Сімейного щита (v17)</p>
+        <p>Карта розуміння дитини без оцінок, приватний «Рентген договору» та 6 живих скелетів Сімейного щита</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-sm btn-outline" href="index.html">← На головну</a>
@@ -302,7 +302,7 @@
           <div class="grid-equal">
             <div>
               <div class="field-group">
-                <label for="parentLinkInput">Вставте посилання від дитини (<code>batky.html?zvit=...</code>):</label>
+                <label for="parentLinkInput">Вставте посилання, яке надіслала дитина:</label>
                 <input id="parentLinkInput" placeholder="Вставте посилання з месенджера" />
               </div>
               <button type="button" class="btn btn-sm btn-bronze" onclick="importParentLink()">📥 Додати результат дитини</button>
@@ -331,7 +331,7 @@
         <div class="card">
           <span class="badge">Працює повністю приватно у браузері · Текст нікуди не відправляється</span>
           <h2>Живий «Рентген договору»: перевірка підступних пунктів</h2>
-          <p class="hint">Вставте фрагмент реального договору, анкети клініки, гуртка чи банківської заяви. Сканер підсвітить ризики, покаже актуальні норми (синхронізовані з v17) та підкаже скелет захисту.</p>
+          <p class="hint">Вставте фрагмент реального договору, анкети клініки, гуртка чи банківської заяви. Сканер підсвітить ризики, покаже актуальні норми законодавства та підкаже скелет захисту.</p>
 
           <div class="btn-row" style="margin-bottom:10px;margin-top:0;">
             <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('bank')">🏦 Зразок: Банківський договір</button>
@@ -352,11 +352,11 @@
         <div id="scanOutput"></div>
       </div>
 
-      <!-- TAB 3: FAMILY QUICK SHIELD (6 SKELETONS — SYNCED WITH v17) -->
+      <!-- TAB 3: FAMILY QUICK SHIELD (6 SKELETONS) -->
       <div id="pane-shield" class="panel">
         <div class="card">
           <span class="badge">Скелет спільний — наповнення ваше · Дослівно лишайте лише норми й слова-маркери</span>
-          <h2>Сімейний щит на кожен день (6 скелетів v17)</h2>
+          <h2>Сімейний щит на кожен день (6 скелетів)</h2>
           <p class="hint" style="margin-top:0;">Спершу прочитайте формулу вголос і підлаштуйте під свою конкретну ситуацію, щоб спокійно пояснити кожен рядок, якщо працівник запитає.</p>
 
           <div class="formula-box">
@@ -423,7 +423,7 @@
             <a href="https://zolotyjsuvij.github.io/sudovyi-shchyt/index.html" target="_blank" rel="noopener">«Судовий Щит» ↗</a>.
           </div>
           <div>
-            <strong>Для вчителів та керівників гуртків (бета-модуль):</strong>
+            <strong>Для вчителів та керівників гуртків:</strong>
             <a href="vchytel.html">Кабінет вчителя (класи, інтерактивна дошка, картки для друку) →</a>
           </div>
         </div>
@@ -781,7 +781,7 @@
             ${summaryBadge}
           </div>
           <div class="scan-preview">${highlighted}</div>
-          <h3 style="margin:12px 0 8px;">Розбір ризиків і норм (v17)</h3>
+          <h3 style="margin:12px 0 8px;">Розбір ризиків і норм</h3>
           ${cardsHtml}
         </div>`;
     }

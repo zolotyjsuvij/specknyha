@@ -53,7 +53,13 @@
   <div class="container">
     <div class="metrics-bar">
       <div class="metric-item"><span>Опрацьовано</span><strong id="score">0 / 9</strong></div>
-      <div class="metric-item"><span>Доказова сила</span><strong id="evidence">Середня (50%)</strong></div>
+      <div class="metric-item">
+        <span>Доказова сила (Гарячий слід)</span>
+        <strong id="evidence">Базова (50%)</strong>
+        <div style="height:7px;background:rgba(255,255,255,0.2);border-radius:999px;overflow:hidden;margin-top:5px;">
+          <div id="evBar" style="height:100%;width:50%;background:linear-gradient(90deg,#E8C987,#4ADE80);transition:width 0.35s ease;"></div>
+        </div>
+      </div>
       <div class="metric-item"><span>Сімейний режим</span><button type="button" class="btn" style="margin-top:3px;" onclick="resetNav()">🔄 Спробувати ще раз</button></div>
     </div>
 
@@ -101,7 +107,7 @@
     function resetNav() { answers = Array(9).fill(-1); save(); renderAll(); }
     function gIdx(p, i) { return p === "b0" ? i : (p === "cpk" ? 3 + i : 6 + i); }
 
-    function renderBranch(list, cid, prefix, badge) {
+    function renderBranch(list, cid, prefix, badge, owlNote) {
       document.getElementById(cid).innerHTML = list.map((item, idx) => {
         const gi = gIdx(prefix, idx);
         const saved = answers[gi];
@@ -120,19 +126,30 @@
             </div>
             <div class="feedback ${done ? (ok ? "show ok" : "show err") : ""}">${done ? (ok ? "✓ " + item.exp : "🌿 Перевір себе: " + item.exp) : ""}</div>
           </div>`;
-      }).join("");
+      }).join("") + `<div class="card" style="background:var(--mint);padding:11px 15px;font-family:system-ui,sans-serif;font-size:0.84rem;color:var(--muted);"><strong>🦉 Сова-покажчик:</strong> ${owlNote} Прогрес зберігається автоматично й переноситься через <strong>🔑 Сейф-код</strong> у «Дворі розслідувань».</div>`;
     }
 
     function pick(prefix, idx, oi) { answers[gIdx(prefix, idx)] = oi; save(); renderAll(); }
     function renderAll() {
       const all = [...branch0Cases, ...branchCpkCases, ...branchKupapCases];
-      let sc = 0, ev = 50;
-      answers.forEach((ch, i) => { if (ch !== -1) { if (ch === all[i].ans) { sc++; ev = Math.min(100, ev + 6); } else { ev = Math.max(20, ev - 4); } } });
+      let sc = 0, b0Ok = 0, otherOk = 0;
+      answers.forEach((ch, i) => {
+        if (ch !== -1 && ch === all[i].ans) {
+          sc++;
+          if (i < 3) b0Ok++; else otherOk++;
+        }
+      });
+      // Evidence strength climbs clearly with pre-trial fixation steps: 50% -> 70% -> 85% -> 100%
+      const b0Scale = [50, 70, 85, 100];
+      const ev = Math.min(100, b0Scale[b0Ok] + (b0Ok < 3 ? otherOk * 5 : 0));
+      const evLabel = ev >= 100 ? "Залізна" : (ev >= 85 ? "Сильна" : (ev >= 70 ? "Зростає" : "Базова"));
       document.getElementById("score").textContent = `${sc} / 9`;
-      document.getElementById("evidence").textContent = `${ev >= 80 ? "Висока" : ev >= 50 ? "Середня" : "Низька"} (${ev}%)`;
-      renderBranch(branch0Cases, "branch0", "b0", "Гілка 0 · Досудова фіксація / ЗУ № 2073-IX");
-      renderBranch(branchCpkCases, "branchCpk", "cpk", "Гілка 1 · ЦПК України");
-      renderBranch(branchKupapCases, "branchKupap", "kupap", "Гілка 2 · КУпАП / КАСУ");
+      document.getElementById("evidence").textContent = `${evLabel} (${ev}%)`;
+      const evBar = document.getElementById("evBar");
+      if (evBar) evBar.style.width = ev + "%";
+      renderBranch(branch0Cases, "branch0", "b0", "Гілка 0 · Досудова фіксація / ЗУ № 2073-IX", "Історія цієї пастки в книзі — Ключ № 9 («Гарячий слід доказів», стор. 37–40) та Ключ № 6 (стор. 25–28).");
+      renderBranch(branchCpkCases, "branchCpk", "cpk", "Гілка 1 · ЦПК України", "Опори в книзі — Ключ № 6 («Завжди є вихід», стор. 25–28) та Ключ № 7 («Годинники», стор. 29–32).");
+      renderBranch(branchKupapCases, "branchKupap", "kupap", "Гілка 2 · КУпАП / КАСУ", "Опори в книзі — Ключ № 5 («Слово-місток», стор. 21–24) та Ключ № 7 («10 днів», стор. 29–32).");
     }
 
     function switchTab(id, btn) {

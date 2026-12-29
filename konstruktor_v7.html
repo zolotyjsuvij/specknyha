@@ -871,7 +871,7 @@
             <span class="badge">Ключ № 7 · Карта Годинників + «Місток надії»</span>
             <h3>Годинники строків: 14 · 10 · 15/30 · 0</h3>
             <table class="info-table">
-              <thead><tr><th>Годинник</th><th>Строк</th><th>Правило (v17)</th></tr></thead>
+              <thead><tr><th>Годинник</th><th>Строк</th><th>Правило і норма</th></tr></thead>
               <tbody>
                 <tr><td><strong>Зелений</strong></td><td><strong>14 днів</strong></td><td>Споживач: товар або споживчий кредит (ЗУ про права споживачів).</td></tr>
                 <tr><td><strong>Помаранчевий</strong></td><td><strong>10 днів</strong></td><td>Постанова про адмінштраф (ст. 289, 291 КУпАП — зупиняє виконання).</td></tr>
@@ -1427,7 +1427,7 @@
       }
     ];
 
-    // X-Ray Documents (Level 1 = exact 5 mines from p. 51 of v17; Levels 2-4 = brand new!)
+    // X-Ray Documents (Level 1 = exact 5 mines from p. 51 of the book; Levels 2-4 = brand new!)
     const XRAY_DOCS = [
       {
         title: "Рівень 1 (із книги, стор. 51) · Хитрий договір № 13 «Бюро Зручних Паперів»",
@@ -2237,7 +2237,7 @@
         </div>`;
     }
 
-    // Statement helpers (synced with v17: п. 10 ч. 2 ст. 8!)
+    // Statement helpers (п. 10 ч. 2 ст. 8)
     function titleCaseWord(w) { return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ""; }
     function getFormattedFullName() {
       const parts = [
@@ -2574,6 +2574,10 @@
 
     // Safe-Code Export / Import & Parent Sharing
     function generateSafeCode() {
+      let n1 = null, n2 = null, n3 = null;
+      try { n1 = JSON.parse(localStorage.getItem("zs_nav1_family_v17") || "null"); } catch (e) {}
+      try { n2 = JSON.parse(localStorage.getItem("zs_nav2_family_v17") || "null"); } catch (e) {}
+      try { n3 = JSON.parse(localStorage.getItem("zs_nav3_family_v17") || "null"); } catch (e) {}
       const compact = {
         v: 17,
         n: st.playerName,
@@ -2585,7 +2589,8 @@
         vc: st.voiceChild,
         vp: st.voiceParent,
         nt: st.notches,
-        bp: st.bridgePaperDone ? 1 : 0
+        bp: st.bridgePaperDone ? 1 : 0,
+        n1, n2, n3
       };
       return "ZS-" + utf8ToB64Url(JSON.stringify(compact));
     }
@@ -2626,6 +2631,11 @@
         st.voiceParent = p.vp || "";
         st.notches = Array.isArray(p.nt) ? p.nt : [];
         st.bridgePaperDone = !!p.bp;
+        try {
+          if (Array.isArray(p.n1)) localStorage.setItem("zs_nav1_family_v17", JSON.stringify(p.n1));
+          if (Array.isArray(p.n2)) localStorage.setItem("zs_nav2_family_v17", JSON.stringify(p.n2));
+          if (Array.isArray(p.n3)) localStorage.setItem("zs_nav3_family_v17", JSON.stringify(p.n3));
+        } catch (e) {}
         saveState();
         return true;
       } catch (e) { return false; }
