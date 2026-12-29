@@ -473,7 +473,7 @@
           <h3>Ти, документи і довіреність</h3>
           <p>Ролі й документи-інструменти, «Власне перо», 4 форми правочинів та інтерактивний аудит довіреності.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
+        <div class="tool-foot"><span id="nav1Prog">Відкрити навігатор</span><span>→</span></div>
       </a>
 
       <a class="tool-card" href="trenazher_navigator_2.html">
@@ -482,7 +482,7 @@
           <h3>Архітектура переговорів та договору</h3>
           <p>Свобода договору, оферта й акцепт, конструктор істотних умов і стрес-тести проти тиску.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
+        <div class="tool-foot"><span id="nav2Prog">Відкрити навігатор</span><span>→</span></div>
       </a>
 
       <a class="tool-card" href="trenazher_navigator_3.html">
@@ -491,7 +491,7 @@
           <h3>Докази, адмінпроцедура та суд</h3>
           <p>Фіксація доказів у перші хвилини, право бути вислуханим (ст. 28, 54 ЗУ № 2073-IX) та оскарження за КУпАП, ЦПК і КАСУ.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
+        <div class="tool-foot"><span id="nav3Prog">Відкрити навігатор</span><span>→</span></div>
       </a>
     </div>
 
@@ -591,6 +591,24 @@
         <span>Книга: ${k.pages} → свіжі справи</span>
       </a>`;
     }).join("");
+
+    // Show saved progress on Navigator cards
+    [
+      { id: "nav1Prog", key: "zs_nav1_family_v17", total: 16 },
+      { id: "nav2Prog", key: "zs_nav2_family_v17", total: 12 },
+      { id: "nav3Prog", key: "zs_nav3_family_v17", total: 9 }
+    ].forEach(n => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(n.key) || "null");
+        if (Array.isArray(arr)) {
+          const done = arr.filter(x => x !== -1).length;
+          if (done > 0) {
+            const el = document.getElementById(n.id);
+            if (el) el.textContent = `Пройдено: ${done} із ${n.total}`;
+          }
+        }
+      } catch (e) {}
+    });
   }
 
   let savedHero = "marko";
