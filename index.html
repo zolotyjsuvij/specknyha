@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Золотий Сувій · «Це ти чи не ти?» — Тренажери та Конструктор</title>
+<title>Золотий Сувій · «Це ти чи не ти?» — Тренажер і Живі формули</title>
 <style>
   :root {
     --bg: #FDF8EC;
@@ -16,6 +16,9 @@
     --mint: #F2F7F4;
     --ink: #22201B;
     --muted: #585247;
+    --ok-bg: #E6F4EC;
+    --ok-br: #2E7D52;
+    --ok-tx: #164E31;
     --radius: 16px;
   }
 
@@ -32,7 +35,7 @@
 
   .shell {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1200px;
     margin: 0 auto;
     background: var(--card);
     border: 4px double var(--gold);
@@ -67,12 +70,12 @@
 
   header p {
     margin: 0 auto;
-    max-width: 720px;
+    max-width: 740px;
     font-size: 14.5px;
     color: #DCE9E2;
   }
 
-  .mode-bar {
+  .hero-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -80,11 +83,11 @@
     margin-top: 16px;
   }
 
-  .mode-pill {
+  .hero-pill {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 7px 15px;
+    padding: 7px 14px;
     border-radius: 999px;
-    border: 1.5px solid rgba(244, 213, 141, 0.75);
+    border: 1.5px solid rgba(244, 213, 141, 0.72);
     background: rgba(255, 255, 255, 0.12);
     color: #FDF8EC;
     font-weight: 700;
@@ -93,14 +96,53 @@
     transition: 0.18s;
   }
 
-  .mode-pill:hover { background: rgba(244, 213, 141, 0.28); }
-  .mode-pill.active-mode {
+  .hero-pill:hover { background: rgba(244, 213, 141, 0.28); }
+  .hero-pill.active-mode {
     background: #F4D58D;
     color: #133326;
     border-color: #F4D58D;
   }
 
-  .content { padding: 22px 22px 28px; }
+  .content { padding: 22px 22px 26px; }
+
+  /* Progress Shelf */
+  .progress-shelf {
+    background: var(--mint);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .shelf-meta { font-family: system-ui, sans-serif; font-size: 13.5px; color: var(--emerald); }
+  .shelf-meta strong { font-size: 15px; }
+  .shelf-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .k-dot {
+    font-family: system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid #C9B78F;
+    background: #FFFFFF;
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .k-dot:hover { border-color: var(--emerald); color: var(--emerald); }
+  .k-dot.done {
+    background: var(--ok-bg);
+    border-color: var(--ok-br);
+    color: var(--ok-tx);
+  }
 
   .featured-tool {
     display: flex;
@@ -114,7 +156,7 @@
     border: 2px solid var(--gold);
     border-radius: 16px;
     padding: 22px 24px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     box-shadow: 0 8px 22px rgba(30, 77, 59, 0.18);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
@@ -165,6 +207,48 @@
     white-space: nowrap;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
   }
+
+  /* "I'm from the book" Bridge */
+  .book-bridge {
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .book-bridge-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .book-bridge h3 { margin: 0; font-size: 17px; color: var(--emerald); }
+  .book-bridge p { margin: 0; font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+  .book-key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .bk-link {
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 1.5px solid #D8C59B;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: 0.15s;
+  }
+  .bk-link:hover { border-color: var(--emerald); background: var(--mint); transform: translateY(-1px); }
+  .bk-link strong { color: var(--emerald); }
+  .bk-link span { font-size: 11px; color: var(--muted); }
 
   .section-title {
     margin: 0 0 12px;
@@ -227,19 +311,60 @@
     justify-content: space-between;
   }
 
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 780px) {
+    .bottom-row { grid-template-columns: 1fr; }
+  }
+
   .info-strip {
     background: var(--mint);
     border: 1.5px solid var(--gold);
     border-radius: 14px;
-    padding: 14px 18px;
-    text-align: center;
+    padding: 15px 18px;
     font-family: system-ui, sans-serif;
     font-size: 13.5px;
     color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-
   .info-strip strong { color: var(--emerald); }
 
+  .parent-door {
+    background: var(--bg);
+    border: 1.5px solid var(--emerald);
+    border-radius: 14px;
+    padding: 15px 18px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: 0.16s;
+  }
+  .parent-door:hover { background: var(--mint); transform: translateY(-1px); }
+  .parent-door strong { color: var(--emerald); font-size: 15px; }
+  .parent-door span { font-size: 12.5px; color: var(--muted); }
+  .parent-door .door-cta { font-size: 13px; font-weight: 700; color: var(--bronze); }
+
+  .hub-footer {
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 14px 16px 18px;
+    border-top: 1px dashed var(--gold-light);
+    background: #FAF6EB;
+  }
+
+  /* Visual worlds */
   body.theme-kids {
     background: radial-gradient(circle at top, #FFFDF4 0%, #F7E8C6 100%);
   }
@@ -247,7 +372,8 @@
     background: linear-gradient(135deg, #216347 0%, #2D7D58 55%, #1E563D 100%);
     border-bottom: 4px solid #E8B84B;
   }
-  body.theme-kids .tool-card { border-radius: 18px; }
+  body.theme-kids .tool-card,
+  body.theme-kids .book-bridge { border-radius: 18px; }
 
   body.theme-teen {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -268,7 +394,8 @@
     background: linear-gradient(135deg, #0D231B 0%, #173F30 100%);
     border: 1.5px solid #2E9B63;
   }
-  body.theme-teen .tool-card {
+  body.theme-teen .tool-card,
+  body.theme-teen .book-bridge {
     background: #F8FAF9;
     border: 1.5px solid #C8D7D0;
   }
@@ -276,7 +403,8 @@
     background: #FFFFFF;
     border-color: #15392C;
   }
-  body.theme-teen .info-strip {
+  body.theme-teen .info-strip,
+  body.theme-teen .progress-shelf {
     background: #F4F8F6;
     border-color: #C8D7D0;
   }
@@ -291,83 +419,186 @@
 <body>
 <div class="shell">
   <header>
-    <div class="kicker">Освітньо-правова серія «Золотий Сувій» · Спецкнига А</div>
-    <h1>«Це ти чи не ти?» · 10 Золотих Ключів Господаря</h1>
-    <p id="heroDesc">Інтерактивний простір учня: 10 правових розслідувань, «Рентген договору», конструктор документів та три тренажери-навігатори</p>
-    <div class="mode-bar">
-      <button type="button" id="btnThemeKids" class="mode-pill" onclick="setStudentTheme('kids')">🌿 6–9 р. · Лісове Містечко</button>
-      <button type="button" id="btnThemeTeen" class="mode-pill active-mode" onclick="setStudentTheme('teen')">⚡ 10–16+ р. · Детективний штаб</button>
+    <div class="kicker">Сімейна освітньо-правова серія «Золотий Сувій» · Спецкнига А</div>
+    <h1>«Це ти чи не ти?» · Детектив про Десять Золотих Ключів</h1>
+    <p id="heroDesc">Двір, де можна спробувати, помилитися без болю, «відмотати» й перевірити себе на свіжих справах — окремо від книги і разом із нею</p>
+    <div class="hero-bar" role="group" aria-label="Віковий режим героя">
+      <button type="button" id="hBtn_viki" class="hero-pill" onclick="setHero('viki')">🌸 Вікі (6–8 р.)</button>
+      <button type="button" id="hBtn_tymko" class="hero-pill" onclick="setHero('tymko')">🌿 Тимко (8–9 р.)</button>
+      <button type="button" id="hBtn_marko" class="hero-pill" onclick="setHero('marko')">🧭 Марко (11–13 р.)</button>
+      <button type="button" id="hBtn_sofiyka" class="hero-pill" onclick="setHero('sofiyka')">🔍 Софійка (15+)</button>
     </div>
   </header>
 
   <div class="content">
+    <!-- Live Progress Shelf (reads localStorage without any registration) -->
+    <div class="progress-shelf">
+      <div class="shelf-meta">
+        <strong id="shelfTitle">Твоя полиця ключів: 0 із 10</strong>
+        <div id="shelfSub" style="font-size:12.5px;color:var(--muted);">Зберігається локально на цьому пристрої · Без реєстрації й збору даних</div>
+      </div>
+      <div class="shelf-keys" id="shelfKeys"></div>
+    </div>
+
+    <!-- Main Trainer Entry -->
     <a class="featured-tool" href="konstruktor_v7.html">
       <div class="featured-info">
-        <span class="featured-badge">Головний тренажер · 10 Золотих Ключів + Рентген договору</span>
-        <h2>🗝️ Квест «Це ти чи не ти?» та Конструктор</h2>
-        <p>Пройди 10 розслідувань проти пасток «Бюро Зручних Паперів», перевір договори в «Рентгені», створи чисту двоколонкову заяву (ДСТУ 4163:2020 · PDF A4), формулу «Цільового замка», «Слово-місток», «Призначення платежу» та перевір довіреність.</p>
+        <span class="featured-badge">Головний двір · 10 Ключів + Майстер-Ключ · Скелет і наповнення</span>
+        <h2>🗝️ Тренажер «Це ти чи не ти?» та Живі формули</h2>
+        <p>Генератор свіжих справ із кнопкою «Відмотати», повільний «Рентген договору» зі Стоп-паузою, живі формули захисту (копія через переказ Ворони), тренажер «Слово-місток», перевірка 10 випробувань книги без спойлерів та фінальний одвірок «Тепер твій хід».</p>
       </div>
-      <span class="featured-cta">Почати розслідування →</span>
+      <span class="featured-cta">Увійти у двір →</span>
     </a>
 
-    <h2 class="section-title">Додаткові тренажери-навігатори для закріплення</h2>
+    <!-- "I'm from the book" Quick Bridge -->
+    <div class="book-bridge">
+      <div class="book-bridge-head">
+        <div>
+          <h3>📖 Режим «Я з книги» — щойно прочитав(ла) розділ?</h3>
+          <p>Обери свій Ключ — відкриються <strong>нові</strong> ситуації на ту саму «кістку», без повторення сюжетів книги.</p>
+        </div>
+        <a class="bk-link" style="flex-direction:row;align-items:center;gap:6px;padding:7px 12px;border-color:var(--emerald);" href="konstruktor_v7.html?tab=tools#book-check">
+          <strong>✓ Перевірити випробування (стор. 49–50) без спойлерів →</strong>
+        </a>
+      </div>
+      <div class="book-key-grid" id="bookKeyGrid"></div>
+    </div>
+
+    <h2 class="section-title">Додаткові тренажери-навігатори для глибокого тренування</h2>
 
     <div class="tools-grid">
       <a class="tool-card" href="trenazher_navigator_1.html">
         <div>
           <div class="tool-tag">Навігатор № 1</div>
-          <h3>Людина, Документи і Довіреність</h3>
-          <p>Практичні ситуації про ролі й документи-інструменти, заяви вільної форми, форми правочинів та реквізити довіреності.</p>
+          <h3>Ти, документи і довіреність</h3>
+          <p>Ролі й документи-інструменти, «Власне перо», 4 форми правочинів та інтерактивний аудит довіреності.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
       </a>
 
       <a class="tool-card" href="trenazher_navigator_2.html">
         <div>
           <div class="tool-tag">Навігатор № 2</div>
-          <h3>Архітектура Переговорів та Договору</h3>
-          <p>Оферта, акцепт, істотні умови угоди та захист від недобросовісних пунктів і нав’язаних підписок.</p>
+          <h3>Архітектура переговорів та договору</h3>
+          <p>Свобода договору, оферта й акцепт, конструктор істотних умов і стрес-тести проти тиску.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
       </a>
 
       <a class="tool-card" href="trenazher_navigator_3.html">
         <div>
           <div class="tool-tag">Навігатор № 3</div>
-          <h3>Докази, Адмінпроцедура та Суд</h3>
-          <p>Фіксація доказів у перші хвилини, право бути вислуханим та оскарження постанов за КУпАП, ЦПК і КАСУ.</p>
+          <h3>Докази, адмінпроцедура та суд</h3>
+          <p>Фіксація доказів у перші хвилини, право бути вислуханим (ст. 28, 54 ЗУ № 2073-IX) та оскарження за КУпАП, ЦПК і КАСУ.</p>
         </div>
-        <div class="tool-foot"><span>Відкрити тренажер</span><span>→</span></div>
+        <div class="tool-foot"><span>Відкрити навігатор</span><span>→</span></div>
       </a>
     </div>
 
-    <div class="info-strip">
-      <strong>Принцип «Завжди є вихід»:</strong> тут не ставлять «двійок» — кожне завдання вчить спокійно читати документи перед підписом і знаходити законне рішення у складній ситуації.
+    <div class="bottom-row">
+      <div class="info-strip">
+        <div><strong>Принцип книги й тренажера:</strong> скелет спільний, наповнення — твоє. Книга працює повноцінно й без екрана, а тренажер дає безпечний двір, де можна спробувати, помилитися, відмотати й вийти зі спокійною відповіддю.</div>
+      </div>
+
+      <a class="parent-door" href="batky.html">
+        <div>
+          <strong>👨‍👩‍👧 Сімейний простір для батьків</strong>
+          <span>Карта розуміння дитини без оцінок, приватний «Рентген» для реальних договорів та 6 живих скелетів Сімейного щита.</span>
+        </div>
+        <div class="door-cta">Увійти (кодове слово: «сувій») →</div>
+      </a>
     </div>
+  </div>
+
+  <div class="hub-footer">
+    © ДАРІКСАНВІКІ, 2026 · Серія «Золотий Сувій» · Усе працює локально у вашому браузері без реєстрації та передачі персональних даних.
   </div>
 </div>
 
 <script>
 (function() {
-  const THEME_KEY = 'zs_student_theme';
+  const HERO_KEY = "zs_hero_mode";
+  const THEME_KEY = "zs_student_theme";
+  const STATE_KEY = "zs_specknyha_v17";
 
-  function applyTheme(mode) {
-    const isKids = mode === 'kids';
-    document.body.classList.remove('theme-kids', 'theme-teen');
-    document.body.classList.add(isKids ? 'theme-kids' : 'theme-teen');
-    document.getElementById('btnThemeKids').classList.toggle('active-mode', isKids);
-    document.getElementById('btnThemeTeen').classList.toggle('active-mode', !isKids);
-    document.getElementById('heroDesc').textContent = isKids
-      ? 'Допоможи героям Лісового Містечка закрити 10 хитрих пасток, зібрати всі Золоті Ключі та навчитися захищати свої права!'
-      : 'Інтерактивний простір учня: 10 правових розслідувань, «Рентген договору», конструктор документів та три тренажери-навігатори';
-    try { localStorage.setItem(THEME_KEY, isKids ? 'kids' : 'teen'); } catch (e) {}
+  const BOOK_KEYS = [
+    { n: 1, name: "Хто ти є?", pages: "стор. 5–8" },
+    { n: 2, name: "Цільовий замок", pages: "стор. 9–12" },
+    { n: 3, name: "Власне перо", pages: "стор. 13–16" },
+    { n: 4, name: "Тихий вихід", pages: "стор. 17–20" },
+    { n: 5, name: "Слово-місток", pages: "стор. 21–24" },
+    { n: 6, name: "Завжди є вихід", pages: "стор. 25–28" },
+    { n: 7, name: "Годинники", pages: "стор. 29–32" },
+    { n: 8, name: "Кожна монетка", pages: "стор. 33–36" },
+    { n: 9, name: "Гарячий слід", pages: "стор. 37–40" },
+    { n: 10, name: "Довіреність", pages: "стор. 41–44" },
+    { n: 11, name: "Майстер-Ключ", pages: "стор. 45–48" }
+  ];
+
+  const HERO_DESC = {
+    viki: "Привіт! Обирай ключик, слухай підказку вголос із мамою чи татом і пробуй нові смішні справи Лісового Містечка!",
+    tymko: "Допоможи героям Лісового Містечка викрити нові пастки! Тут можна сміливо помилитися, відмотати назад і знайти План Б.",
+    marko: "Двір, де можна спробувати, помилитися без болю, «відмотати» й перевірити себе на свіжих справах — окремо від книги і разом із нею.",
+    sofiyka: "Повний інструментарій: свіжі кейси без повторення книги, «Рентген договору», живі формули захисту (ДСТУ 4163:2020 + КЕП) і перевірка строків."
+  };
+
+  function applyHero(hero) {
+    const valid = ["viki", "tymko", "marko", "sofiyka"].includes(hero) ? hero : "marko";
+    const isKids = (valid === "viki" || valid === "tymko");
+    document.body.classList.remove("theme-kids", "theme-teen");
+    document.body.classList.add(isKids ? "theme-kids" : "theme-teen");
+    ["viki", "tymko", "marko", "sofiyka"].forEach(h => {
+      const b = document.getElementById("hBtn_" + h);
+      if (b) b.classList.toggle("active-mode", h === valid);
+    });
+    document.getElementById("heroDesc").textContent = HERO_DESC[valid];
+    try {
+      localStorage.setItem(HERO_KEY, valid);
+      localStorage.setItem(THEME_KEY, isKids ? "kids" : "teen");
+    } catch (e) {}
   }
 
-  window.setStudentTheme = function(mode) { applyTheme(mode); };
+  window.setHero = function(h) { applyHero(h); };
 
-  let savedTheme = 'teen';
-  try { savedTheme = localStorage.getItem(THEME_KEY) || 'teen'; } catch (e) {}
-  applyTheme(savedTheme);
+  function renderBookBridgeAndShelf() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STATE_KEY) || "null"); } catch (e) {}
+    const keysArr = (st && Array.isArray(st.keys) && st.keys.length === 10) ? st.keys : Array(10).fill(0);
+    const hasMaster = !!(st && st.masterKey);
+    const notchesCnt = (st && Array.isArray(st.notches)) ? st.notches.length : 0;
+    const okCount = keysArr.filter(x => x === 1).length;
+
+    document.getElementById("shelfTitle").textContent =
+      `Твоя полиця ключів: ${okCount} із 10` + (hasMaster ? " + Майстер-Ключ 🔑" : "");
+    document.getElementById("shelfSub").textContent =
+      (st && st.playerName ? `Гравець: ${st.playerName} · ` : "") +
+      (notchesCnt > 0 ? `Зарубок у часі: ${notchesCnt} · ` : "") +
+      "Зберігається локально на цьому пристрої · Без реєстрації";
+
+    const shelfEl = document.getElementById("shelfKeys");
+    shelfEl.innerHTML = BOOK_KEYS.map(k => {
+      const done = k.n <= 10 ? keysArr[k.n - 1] === 1 : hasMaster;
+      const lbl = k.n <= 10 ? String(k.n) : "★";
+      return `<a class="k-dot ${done ? "done" : ""}" href="konstruktor_v7.html?key=${k.n}" title="Ключ ${k.n}: ${k.name}">${done ? "✓" : ""}${lbl}</a>`;
+    }).join("");
+
+    const gridEl = document.getElementById("bookKeyGrid");
+    gridEl.innerHTML = BOOK_KEYS.map(k => {
+      const done = k.n <= 10 ? keysArr[k.n - 1] === 1 : hasMaster;
+      const numLabel = k.n <= 10 ? `Ключ ${k.n}` : "Бонус";
+      return `<a class="bk-link" href="konstruktor_v7.html?key=${k.n}">
+        <strong>${done ? "✓ " : ""}${numLabel} · ${k.name}</strong>
+        <span>Книга: ${k.pages} → свіжі справи</span>
+      </a>`;
+    }).join("");
+  }
+
+  let savedHero = "marko";
+  try {
+    savedHero = localStorage.getItem(HERO_KEY) || (localStorage.getItem(THEME_KEY) === "kids" ? "tymko" : "marko");
+  } catch (e) {}
+  applyHero(savedHero);
+  renderBookBridgeAndShelf();
 })();
 </script>
 </body>

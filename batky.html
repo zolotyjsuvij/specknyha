@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Золотий Сувій · Сімейний простір для батьків — Розуміння дитини та Рентген договору</title>
+  <title>Золотий Сувій · Сімейний простір для батьків</title>
   <style>
     :root {
       --emerald: #1E4D3B;
@@ -30,12 +30,13 @@
     }
 
     * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     header.app-header {
@@ -45,7 +46,7 @@
       border-bottom: 3px solid var(--gold);
     }
     .header-inner {
-      max-width: 1440px;
+      max-width: 1340px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -53,19 +54,25 @@
       align-items: center;
       gap: 10px;
     }
-    .header-inner h1 { margin: 0 0 3px; font-size: clamp(1.2rem, 2.6vw, 1.55rem); }
-    .header-inner p { margin: 0; font-size: 0.88rem; color: #D9E9E2; }
+    .header-inner h1 { margin: 0 0 3px; font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
+    .header-inner p { margin: 0; font-size: 0.87rem; color: #D9E9E2; }
 
-    .shell {
-      width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 16px 60px;
+    .shell { width: 100%; max-width: 1340px; margin: 0 auto; padding: 18px 16px 60px; }
+
+    .gate-card {
+      max-width: 480px;
+      margin: 36px auto;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(30, 77, 59, 0.08);
     }
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -76,7 +83,7 @@
       background: var(--surface);
       color: var(--emerald);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       border-radius: 10px;
       cursor: pointer;
       transition: 0.15s;
@@ -94,6 +101,7 @@
       padding: 18px 20px;
       margin-bottom: 16px;
       box-shadow: 0 2px 10px rgba(30, 77, 59, 0.05);
+      min-width: 0;
     }
     .card h2, .card h3 { margin-top: 0; color: var(--emerald); }
 
@@ -103,42 +111,30 @@
       color: var(--emerald);
       border: 1px solid #B7CFC4;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 2px 10px;
       margin-bottom: 8px;
     }
-    .hint { font-size: 0.86rem; color: var(--muted); }
+    .hint { font-size: 0.85rem; color: var(--muted); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(300px, 390px) 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    .grid-equal {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 880px) {
-      .grid-2, .grid-equal { grid-template-columns: 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: minmax(290px, 370px) 1fr; gap: 16px; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
 
     .field-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .field-group label { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
-    .field-group input,
-    .field-group textarea {
+    .field-group label { font-size: 0.83rem; font-weight: 700; color: var(--emerald); }
+    .field-group input, .field-group textarea {
       font-family: inherit;
       padding: 10px 12px;
       border: 1.5px solid #CCC6B5;
       border-radius: 9px;
       background: #FCFBF7;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink);
+      max-width: 100%;
     }
-    .field-group textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+    .field-group textarea { min-height: 145px; resize: vertical; line-height: 1.5; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn {
@@ -149,7 +145,7 @@
       background: var(--emerald);
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -161,7 +157,7 @@
     .btn-bronze:hover { background: #7D5416; }
     .btn-outline { background: #FFFFFF; color: var(--emerald); border: 1.5px solid var(--emerald); }
     .btn-outline:hover { background: var(--soft); }
-    .btn-sm { padding: 6px 11px; font-size: 0.81rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
 
     .child-card {
       border: 1.5px solid var(--border);
@@ -174,66 +170,29 @@
     .child-card:hover { border-color: var(--emerald); background: var(--soft); }
     .child-card.active { border: 2px solid var(--emerald); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(30,77,59,0.1); }
 
-    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .pill-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-br); }
     .pill-warn { background: var(--warn-bg); color: var(--warn-tx); border: 1px solid var(--warn-br); }
     .pill-err { background: var(--err-bg); color: var(--err-tx); border: 1px solid var(--err-br); }
 
-    .topic-row {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 9px;
-      font-size: 0.91rem;
-    }
+    .topic-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; font-size: 0.9rem; }
     .topic-row.ok { background: var(--ok-bg); border-left: 4px solid var(--ok-br); }
     .topic-row.review { background: var(--warn-bg); border-left: 4px solid var(--bronze); }
-    .topic-row.skip { background: #F5F4F0; border-left: 4px solid #888; }
+    .tea-box { background: #FFFFFF; border: 1px dashed var(--gold); border-radius: 8px; padding: 9px 12px; margin-top: 7px; font-size: 0.87rem; }
 
-    .tea-box {
-      background: #FFFFFF;
-      border: 1px dashed var(--gold);
-      border-radius: 8px;
-      padding: 9px 12px;
-      margin-top: 7px;
-      font-size: 0.88rem;
-    }
-
-    /* Live Contract X-Ray Scanner Output */
     .scan-preview {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       line-height: 1.7;
       white-space: pre-wrap;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 14px;
     }
-    mark.risk-high {
-      background: #FDECEC;
-      color: #8B1E1E;
-      border-bottom: 2px solid #C53030;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-    mark.risk-med {
-      background: #FEF6E4;
-      color: #7C5112;
-      border-bottom: 2px solid #C99A4B;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-    .finding-card {
-      border: 1.5px solid var(--border);
-      border-left: 5px solid #C53030;
-      border-radius: 10px;
-      padding: 13px 15px;
-      background: #FFFFFF;
-      margin-bottom: 10px;
-    }
+    mark.risk-high { background: #FDECEC; color: #8B1E1E; border-bottom: 2px solid #C53030; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    mark.risk-med { background: #FEF6E4; color: #7C5112; border-bottom: 2px solid #C99A4B; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    .finding-card { border: 1.5px solid var(--border); border-left: 5px solid #C53030; border-radius: 10px; padding: 13px 15px; background: #FFFFFF; margin-bottom: 10px; }
     .finding-card.med { border-left-color: var(--bronze); }
 
     .formula-box {
@@ -246,20 +205,50 @@
     }
     .formula-box h4 { margin: 0 0 6px; color: var(--emerald); }
 
-
-    html, body { overflow-x: hidden; max-width: 100%; }
-    .grid-2 > *, .grid-equal > *, .field-group, .card { min-width: 0; max-width: 100%; }
-    select, input, textarea { max-width: 100%; min-width: 0; }
-    @media (max-width: 640px) {
-      .shell { padding: 12px 10px 48px; }
-      .card { padding: 14px 12px; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FCFBF7;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
     }
+    @media (max-width: 640px) { .exp-row { grid-template-columns: 1fr; } }
+
+    /* Deeply tucked-away footer details for secondary ecosystem links */
+    details.deep-ecosystem {
+      margin-top: 38px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    details.deep-ecosystem summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+      list-style: none;
+    }
+    details.deep-ecosystem summary::-webkit-details-marker { display: none; }
+    .deep-links-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #F1F0EA;
+      border-radius: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .deep-links-box a { color: var(--emerald); font-weight: 700; }
 
     .toast {
       position: fixed; bottom: 18px; right: 18px;
       background: var(--emerald-dark); color: #FDF8EC;
       padding: 10px 16px; border-radius: 9px; border: 1.5px solid var(--gold);
-      font-size: 0.87rem; display: none; z-index: 999;
+      font-size: 0.86rem; display: none; z-index: 999;
     }
   </style>
 </head>
@@ -268,135 +257,177 @@
     <div class="header-inner">
       <div>
         <h1>👨‍👩‍👧 Золотий Сувій · Сімейний простір для батьків</h1>
-        <p>Карта розуміння дитини без оцінок і стресу, підказки для бесід за чаєм та живий «Рентген договору»</p>
+        <p>Карта розуміння дитини без оцінок, приватний «Рентген договору» та 6 живих скелетів Сімейного щита (v17)</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-sm btn-outline" href="index.html" target="_blank" rel="noopener">👁️ Екран учня ↗</a>
+        <a class="btn btn-sm btn-outline" href="index.html">← На головну</a>
+        <a class="btn btn-sm btn-outline" href="konstruktor_v7.html">🗝️ Двір дитини</a>
       </div>
     </div>
   </header>
 
   <div class="shell">
-    <div class="tabs">
-      <button type="button" id="pTabProgress" class="tab-btn active" onclick="switchTab('pane-progress', this)">🌱 1. Розуміння дитини</button>
-      <button type="button" id="pTabScanner" class="tab-btn" onclick="switchTab('pane-scanner', this)">🔎 2. Рентген договору (для дорослих)</button>
-      <button type="button" id="pTabShield" class="tab-btn" onclick="switchTab('pane-shield', this)">🛡️ 3. Сімейний щит (формули)</button>
+    <!-- Calm Parent Door (Code word: сувій) -->
+    <div id="parentGate" class="gate-card">
+      <span class="badge">Тихий простір для дорослих</span>
+      <h2 style="margin:0 0 8px;">Вхід у батьківський простір</h2>
+      <p class="hint" style="margin:0 0 14px;">Ця сторінка створена для батьків, щоб спокійно переглянути карту розуміння дитини та перевірити реальні документи. Введіть кодове слово <strong>сувій</strong>:</p>
+      <div class="field-group" style="text-align:left;">
+        <input id="gateInput" placeholder="Кодове слово: сувій" onkeydown="if(event.key==='Enter') unlockParentSpace()" />
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" class="btn" onclick="unlockParentSpace()">Увійти в простір батьків</button>
+      </div>
+      <div id="gateErr" class="hint" style="color:var(--err-tx);margin-top:8px;"></div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: CHILD COMPREHENSION MAP & IDENTIFIER BINDING                 -->
-    <!-- =================================================================== -->
-    <div id="pane-progress" class="panel active">
-      <div class="card">
-        <span class="badge">Прив’язка за ідентифікатором дитини (1 або кілька дітей)</span>
-        <h2>Перевірити, як дитина зрозуміла матеріал</h2>
-        <p class="hint" style="margin-top:0;">
-          • Якщо дитина займалася на <strong>цьому самому пристрої</strong> — просто введіть її прізвище та ім’я (або код) нижче, і профіль підтягнеться автоматично.<br>
-          • Якщо дитина займалася зі <strong>свого телефона</strong> — відкрийте посилання, яке вона надіслала кнопкою «Відправити батькам», або вставте його в поле нижче.
-        </p>
-
-        <div class="grid-equal">
-          <div>
-            <div class="field-group">
-              <label for="childIdInput">Прізвище та ім’я (або код) дитини:</label>
-              <input id="childIdInput" placeholder="Наприклад: Коваленко Марко або 5A-01" />
-            </div>
-            <button type="button" class="btn btn-sm" onclick="findChildByIdentifier()">🔍 Знайти профіль дитини</button>
-          </div>
-          <div>
-            <div class="field-group">
-              <label for="parentLinkInput">Або вставте посилання від дитини (<code>batky.html?zvit=...</code>):</label>
-              <input id="parentLinkInput" placeholder="Вставте посилання з месенджера" />
-            </div>
-            <button type="button" class="btn btn-sm btn-bronze" onclick="importParentLink()">📥 Додати результат дитини</button>
-          </div>
-        </div>
-        <div id="parentImportMsg" class="hint" style="margin-top:8px;"></div>
+    <!-- Main Parent Workspace -->
+    <div id="parentWorkspace" style="display:none;">
+      <div class="tabs">
+        <button type="button" id="pTabProgress" class="tab-btn active" onclick="switchTab('pane-progress', this)">🌱 1. Розуміння дитини</button>
+        <button type="button" id="pTabScanner" class="tab-btn" onclick="switchTab('pane-scanner', this)">🔎 2. Рентген договору</button>
+        <button type="button" id="pTabShield" class="tab-btn" onclick="switchTab('pane-shield', this)">🛡️ 3. Сімейний щит (6 скелетів)</button>
+        <button type="button" id="pTabExp" class="tab-btn" onclick="switchTab('pane-exp', this)">📊 4. Сімейний експеримент (14 днів)</button>
       </div>
 
-      <div class="grid-2">
+      <!-- TAB 1: CHILD COMPREHENSION MAP -->
+      <div id="pane-progress" class="panel active">
         <div class="card">
-          <span class="badge">Профілі дітей у сім’ї</span>
-          <h3 style="margin-bottom:8px;">Збережені результати</h3>
-          <div id="childrenList"></div>
+          <span class="badge">Без балів і порівнянь · Повна приватність на вашому пристрої</span>
+          <h2>Карта розуміння дитини</h2>
+          <p class="hint" style="margin-top:0;">
+            • Якщо дитина тренувалася на <strong>цьому пристрої</strong> — її профіль уже підтягнувся автоматично з її справжнім іменем.<br>
+            • Якщо дитина займалася зі <strong>свого телефона</strong> — вставте посилання, яке вона надіслала кнопкою «Поділитися з батьками» на сторінці «Тепер твій хід».
+          </p>
+          <div class="grid-equal">
+            <div>
+              <div class="field-group">
+                <label for="parentLinkInput">Вставте посилання від дитини (<code>batky.html?zvit=...</code>):</label>
+                <input id="parentLinkInput" placeholder="Вставте посилання з месенджера" />
+              </div>
+              <button type="button" class="btn btn-sm btn-bronze" onclick="importParentLink()">📥 Додати результат дитини</button>
+            </div>
+          </div>
+          <div id="parentImportMsg" class="hint" style="margin-top:8px;"></div>
         </div>
 
-        <div class="card" id="childDetailBox">
-          <span class="badge">Без балів і порівнянь · Фокус на розумінні</span>
-          <h2>Оберіть профіль дитини ліворуч</h2>
-          <p class="hint">Тут ви побачите, які теми дитина вже впевнено застосовує, де саме спіткнулася, <strong>як спокійно пояснити це вдома за 3 хвилини</strong>, та зможете в 1 клік відкрити їй короткий міні-тренажер саме з цієї теми.</p>
-        </div>
-      </div>
-    </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge">Профілі дітей у сім’ї</span>
+            <h3 style="margin-bottom:8px;">Збережені результати</h3>
+            <div id="childrenList"></div>
+          </div>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: LIVE CONTRACT X-RAY SCANNER FOR PARENTS                      -->
-    <!-- =================================================================== -->
-    <div id="pane-scanner" class="panel">
-      <div class="card">
-        <span class="badge">Працює повністю приватно у вашому браузері · Текст нікуди не відправляється</span>
-        <h2>Живий «Рентген договору»: перевірка підступних пунктів</h2>
-        <p class="hint">Вставте текст будь-якого договору (банківського, кредитного, оренди, анкети клініки чи гуртка, інтернет-провайдера) або натисніть на зразок нижче. Інструмент підсвітить ризикові місця, покаже слабкі сторони для кожної сторони, статті законів України та готову формулу застереження.</p>
-
-        <div class="btn-row" style="margin-bottom:10px;margin-top:0;">
-          <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('bank')">🏦 Зразок: Банківський договір</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('clinic')">🏥 Зразок: Анкета клініки / гуртка</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('delivery')">📦 Зразок: Доставка і довіреність</button>
-        </div>
-
-        <div class="field-group">
-          <label for="contractInput">Текст договору або анкети для перевірки:</label>
-          <textarea id="contractInput" placeholder="Вставте сюди фрагмент договору, банківських умов, анкети чи оферти..."></textarea>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn" onclick="runContractXray()">🔎 Просканувати договір</button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('contractInput').value=''; document.getElementById('scanOutput').innerHTML='';">Очистити</button>
+          <div class="card" id="childDetailBox">
+            <span class="badge">Фокус на розумінні та живих бесідах</span>
+            <h2>Оберіть профіль дитини ліворуч</h2>
+            <p class="hint">Тут ви побачите пройдені ключі, кількість «Зарубок у часі», підказки для теплих 3-хвилинних розмов за чаєм та прямі переходи на свіжі справи потрібного ключа.</p>
+          </div>
         </div>
       </div>
 
-      <div id="scanOutput"></div>
-    </div>
+      <!-- TAB 2: LIVE CONTRACT X-RAY SCANNER -->
+      <div id="pane-scanner" class="panel">
+        <div class="card">
+          <span class="badge">Працює повністю приватно у браузері · Текст нікуди не відправляється</span>
+          <h2>Живий «Рентген договору»: перевірка підступних пунктів</h2>
+          <p class="hint">Вставте фрагмент реального договору, анкети клініки, гуртка чи банківської заяви. Сканер підсвітить ризики, покаже актуальні норми (синхронізовані з v17) та підкаже скелет захисту.</p>
 
-    <!-- =================================================================== -->
-    <!-- TAB 3: FAMILY QUICK SHIELD (FORMULAS FOR REAL LIFE)                 -->
-    <!-- =================================================================== -->
-    <div id="pane-shield" class="panel">
-      <div class="card">
-        <span class="badge">Швидкі формули для батьків · Скопіюй або перепиши в документ</span>
-        <h2>Сімейний щит на кожен день</h2>
+          <div class="btn-row" style="margin-bottom:10px;margin-top:0;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('bank')">🏦 Зразок: Банківський договір</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('clinic')">🏥 Зразок: Анкета клініки / гуртка + відмова</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadSampleContract('delivery')">📦 Зразок: Доставка, довіреність і вексель</button>
+          </div>
 
-        <div class="formula-box">
-          <h4>1. Анкета у клініці, лабораторії, стоматології («Цільовий замок»)</h4>
-          <p id="f1" style="margin:0 0 8px;">Згоду надано із застереженням (п. 11 ч. 2 ст. 8 ЗУ «Про захист персональних даних»): виключно для надання конкретної медичної послуги, на час її надання, БЕЗ права передачі третім особам і комерційним компаніям.</p>
-          <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f1')">📋 Копіювати</button>
+          <div class="field-group">
+            <label for="contractInput">Текст договору або анкети для перевірки:</label>
+            <textarea id="contractInput" placeholder="Вставте сюди фрагмент договору, банківських умов, анкети чи оферти..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="runContractXray()">🔎 Просканувати договір</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('contractInput').value=''; document.getElementById('scanOutput').innerHTML='';">Очистити</button>
+          </div>
         </div>
+        <div id="scanOutput"></div>
+      </div>
 
-        <div class="formula-box">
-          <h4>2. Школа, гурток, табір — заборона несанкціонованих фото/відео</h4>
-          <p id="f2" style="margin:0 0 8px;">Згоду надано виключно для цілей навчання та екстреного зв’язку з батьками; БЕЗ права передачі третім особам та БЕЗ згоди на фото-/відеозйомку й публікацію зображення дитини в інтернеті та рекламі (ст. 307–308 ЦКУ).</p>
-          <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f2')">📋 Копіювати</button>
-        </div>
+      <!-- TAB 3: FAMILY QUICK SHIELD (6 SKELETONS — SYNCED WITH v17) -->
+      <div id="pane-shield" class="panel">
+        <div class="card">
+          <span class="badge">Скелет спільний — наповнення ваше · Дослівно лишайте лише норми й слова-маркери</span>
+          <h2>Сімейний щит на кожен день (6 скелетів v17)</h2>
+          <p class="hint" style="margin-top:0;">Спершу прочитайте формулу вголос і підлаштуйте під свою конкретну ситуацію, щоб спокійно пояснити кожен рядок, якщо працівник запитає.</p>
 
-        <div class="formula-box">
-          <h4>3. «Слово-місток» на спірному акті чи постанові (перенос на зворот + фото обох сторін)</h4>
-          <p id="f3" style="margin:0 0 8px;">Лицьова сторона біля підпису: Отримано копію. Із змістом та висновками не зго-
-Зворот аркуша зверху: -ден(на), докази не надані. Усі права збережено (ст. 12, 203 ЦКУ / ст. 256, 268 КУпАП). Дата, підпис.</p>
-          <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f3')">📋 Копіювати</button>
-        </div>
+          <div class="formula-box">
+            <h4>1. Анкета у клініці, лабораторії, стоматології («Цільовий замок»)</h4>
+            <p id="f1" style="margin:0 0 8px;">Згоду надано із застереженням (п. 10 ч. 2 ст. 8 ЗУ «Про захист персональних даних»): виключно для надання конкретної медичної послуги, на час її надання, БЕЗ права передачі третім особам і комерційним компаніям.</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f1')">📋 Копіювати скелет</button>
+          </div>
 
-        <div class="formula-box">
-          <h4>4. Призначення платежу за комунальні послуги (захист від «вигаданих старих боргів»)</h4>
-          <p id="f4" style="margin:0 0 8px;">Оплата комунальних послуг (електроенергія / вода / газ) за [місяць, рік], показники [від–до], о/р № ___. Цільовий платіж за поточний період, без визнання спірної заборгованості попередніх періодів.</p>
-          <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f4')">📋 Копіювати</button>
-        </div>
+          <div class="formula-box">
+            <h4>2. Школа, гурток, табір — заборона несанкціонованих фото/відео</h4>
+            <p id="f2" style="margin:0 0 8px;">Згоду надано із застереженням (п. 10 ч. 2 ст. 8 ЗУ про ПД): виключно для цілей навчання та екстреного зв’язку з батьками; БЕЗ права передачі третім особам та БЕЗ згоди на фото-/відеозйомку й публікацію зображення дитини в інтернеті та рекламі (ст. 307–308 ЦКУ).</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f2')">📋 Копіювати скелет</button>
+          </div>
 
-        <div class="formula-box">
-          <h4>5. Вимушена оплата під застереженням (коли погрожують відключенням або блокуванням)</h4>
-          <p id="f5" style="margin:0 0 8px;">Вимушена оплата за рахунком/постановою № ___ від ___ для уникнення відключення / розблокування. БЕЗ визнання боргу/вини, із застереженням про право на оскарження, перерахунок і повернення коштів (ст. 1212 ЦКУ).</p>
-          <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f5')">📋 Копіювати</button>
+          <div class="formula-box">
+            <h4>3. «Слово-місток» на спірному акті чи постанові (перенос на зворот + фото обох сторін)</h4>
+            <p id="f3" style="margin:0 0 8px;">Лицьова сторона біля підпису: Отримано копію. Із змістом та висновками не зго-
+Зворот аркуша зверху: -ден / -дна, докази не надані. Усі права збережено (ст. 12, 203 ЦКУ / ст. 256, 268 КУпАП; ст. 28, 54 ЗУ № 2073-IX). Дата, підпис.</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f3')">📋 Копіювати скелет</button>
+          </div>
+
+          <div class="formula-box">
+            <h4>4. Призначення платежу за комунальні послуги (захист від «старих спірних боргів»)</h4>
+            <p id="f4" style="margin:0 0 8px;">Оплата за [послугу] за [місяць/рік], показники [від–до], о/р № ___. Цільовий платіж за поточний період, без визнання спірної заборгованості попередніх періодів.</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f4')">📋 Копіювати скелет</button>
+          </div>
+
+          <div class="formula-box">
+            <h4>5. Вимушена оплата під застереженням (коли погрожують відключенням або блокуванням)</h4>
+            <p id="f5" style="margin:0 0 8px;">Вимушена оплата за рахунком/постановою № ___ від ___ для уникнення відключення / розблокування. БЕЗ визнання боргу/вини, із застереженням про право на оскарження, перерахунок і повернення коштів (ст. 1212 ЦКУ).</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f5')">📋 Копіювати скелет</button>
+          </div>
+
+          <div class="formula-box">
+            <h4>6. Відмова в кредиті / послузі — повернення пакета й відкликання згоди («Правило повернення пера»)</h4>
+            <p id="f6" style="margin:0 0 8px;">У зв’язку з відмовою від [дата] щодо [назва послуги/кредиту] моя пропозиція укласти договір відкликається, а мета обробки даних вичерпана (ст. 12, 203, 641 ЦКУ; п. 5, 6, 11 ч. 2 ст. 8, ч. 2 ст. 15, ст. 16 ЗУ «Про захист персональних даних»). Вимагаю повернути оригінали поданих заяв і копії (або видати письмову довідку про відмову), знищити зайві копії та надати письмове підтвердження у розумний строк (пропоную 10 робочих днів).</p>
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyById('f6')">📋 Копіювати скелет</button>
+          </div>
         </div>
       </div>
+
+      <!-- TAB 4: ANONYMOUS 14-DAY FAMILY EXPERIMENT (NO SERVER, NO PERSONAL DATA) -->
+      <div id="pane-exp" class="panel">
+        <div class="card">
+          <span class="badge">Анонімний сімейний експеримент · День 0 → День 14</span>
+          <h2>Чи змінилися наші реальні звички за 2 тижні?</h2>
+          <p class="hint">Жодних імен і жодних даних дітей — лише анонімний код <strong id="anonFamilyCode">FAM-0000</strong>. Відмітьте 4 реальні дії на старті (День 0) і поверніться через 14 днів, щоб побачити живу зміну в родині.</p>
+
+          <div id="expRows"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" onclick="copyExperimentSummary()">📋 Скопіювати анонімний підсумок (без імен)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEEPLY TUCKED-AWAY SECONDARY ECOSYSTEM LINKS (CLOSED BY DEFAULT) -->
+      <details class="deep-ecosystem">
+        <summary>▸ Додаткові розділи екосистеми (для складних дорослих спорів та освітян)</summary>
+        <div class="deep-links-box">
+          <div>
+            <strong>Коли ситуація вже складна (окремий дорослий довідник):</strong>
+            якщо йдеться не про сімейну профілактику, а про вже відкритий спір, суд чи процедурні документи, ви можете переглянути окремий дорослий інструмент
+            <a href="https://zolotyjsuvij.github.io/sudovyi-shchyt/index.html" target="_blank" rel="noopener">«Судовий Щит» ↗</a>.
+          </div>
+          <div>
+            <strong>Для вчителів та керівників гуртків (бета-модуль):</strong>
+            <a href="vchytel.html">Кабінет вчителя (класи, інтерактивна дошка, картки для друку) →</a>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -405,125 +436,130 @@
   <script>
     const FAMILY_SHARED_KEY = "zs_family_sync_records";
     const PARENT_OWN_KEY = "zs_parent_saved_reports";
+    const EXP_KEY = "zs_family_exp_14d";
 
     const TOPICS_GUIDE = [
-      { key: 1, title: "Ключ 1 · Хто ти є насправді? (Паспорт — документ-інструмент)", ref: "Розділ 1 (стор. 5–8), ст. 201 КУпАП", ans: 1,
-        tea: "Запитайте за чаєм: «Які три різні ролі ти сьогодні приміряв(ла) (учень, пасажир, читач) — і ким ти залишаєшся, коли знімаєш усі ролі ввечері? Чому не можна віддавати паспорт у заставу?»" },
-      { key: 2, title: "Ключ 2 · «Цільовий замок» та право на своє обличчя", ref: "Розділ 2 (стор. 9–12), п. 11 ч. 2 ст. 8 ЗУ про ПД, ст. 307–308 ЦКУ", ans: 2,
+      { key: 1, title: "Ключ 1 · Хто ти є насправді? (Паспорт — «пропуск у порт»)", ref: "Розділ 1 (стор. 5–8), ст. 201 КУпАП",
+        tea: "Запитайте за чаєм: «Які три різні ігрові ролі ти сьогодні приміряв(ла) (учень, пасажир, читач) — і ким ти залишаєшся, коли ввечері вимикаєш усі монітори?»" },
+      { key: 2, title: "Ключ 2 · «Цільовий замок» та право на своє обличчя", ref: "Розділ 2 (стор. 9–12), п. 10 ч. 2 ст. 8 ЗУ про ПД, ст. 307–308 ЦКУ",
         tea: "Запитайте за чаєм: «Якби ти міг(могла) поставити невидимий “Цільовий замок” на три речі про себе в інтернеті — що б ти закрив(ла) першим?»" },
-      { key: 3, title: "Ключ 3 · «Власне перо» (Двоколонкова заява і КЕП)", ref: "Розділ 3 (стор. 13–16), ДСТУ 4163:2020", ans: 1,
-        tea: "Запитайте за чаєм: «Чому розташування імен у дві рівні колонки угорі сторінки показує діалог на рівних, а не позицію прохача?»" },
-      { key: 4, title: "Ключ 4 · 500 сторінок правил і «Тихий вихід»", ref: "Розділ 4 (стор. 17–20), ст. 627, 634 ЦКУ", ans: 0,
+      { key: 3, title: "Ключ 3 · «Власне перо» (Двоколонкова заява і КЕП)", ref: "Розділ 3 (стор. 13–16), ДСТУ 4163:2020",
+        tea: "Запитайте за чаєм: «Чому коли ти сам(а) сформулював(ла) думку, тебе не зіб’є запитання “навіщо ти це дописав(ла)?” — а списана чужа фраза одразу розсипається?»" },
+      { key: 4, title: "Ключ 4 · 500 сторінок правил і «Тихий вихід»", ref: "Розділ 4 (стор. 17–20), ст. 627, 634 ЦКУ",
         tea: "Запитайте за чаєм: «Чому спокійний дзвінок на гарячу лінію і тихий вихід без сварки діють сильніше, ніж гучна суперечка?»" },
-      { key: 5, title: "Ключ 5 · «Слово-місток» на вхідних паперах", ref: "Розділ 5 (стор. 21–24), ст. 12, 203 ЦКУ", ans: 2,
+      { key: 5, title: "Ключ 5 · «Слово-місток» на вхідних паперах", ref: "Розділ 5 (стор. 21–24), ст. 12, 203 ЦКУ, ст. 28, 54 ЗУ № 2073-IX",
         tea: "Спробуйте разом на аркуші розірвати слово переносом з лицьової сторони на зворот («не зго- / -ден») — дитина миттєво зрозуміє, чому сканер не зможе приховати зворот!" },
-      { key: 6, title: "Ключ 6 · Небезпечна тиша, підписки і Е-кабінет", ref: "Розділ 6 (стор. 25–28), ст. 205 ЦКУ, ст. 127, 272 ЦПК", ans: 1,
+      { key: 6, title: "Ключ 6 · Небезпечна тиша, підписки і Е-кабінет", ref: "Розділ 6 (стор. 25–28), ч. 3 ст. 205 ЦКУ, ст. 28, 54 ЗУ № 2073-IX, ст. 127, 272 ЦПК",
         tea: "Перевірте разом розділ «Підписки» на телефоні й запитайте: «Що обов’язково мало б з’являтися на екрані перед тим, як гра спише гроші після безкоштовного тижня?»" },
-      { key: 7, title: "Ключ 7 · Карта Годинників (14 / 10 / 30 днів і боргові папери)", ref: "Розділ 7 (стор. 29–32), КУпАП, ЦПК, УВЗ", ans: 0,
-        tea: "Пограйте у 30-секундний «Світлофор строків»: покупка в магазині (14 дн.), постанова про штраф (10 дн.), апеляція (30 дн.), борговий папір після передачі (0 дн. — думати ДО підпису!)." },
-      { key: 8, title: "Ключ 8 · «Підпиши кожну монетку» (Призначення платежу)", ref: "Розділ 8 (стор. 33–36), ст. 534, 1212 ЦКУ", ans: 1,
-        tea: "Запитайте за чаєм: «Чому підписати призначення грошового переказу — це те саме, що написати точну адресу й опис на посилці перед відправленням?»" },
-      { key: 9, title: "Ключ 9 · Форми угод та «Гарячий слід доказів»", ref: "Розділ 9 (стор. 37–40), ст. 206–220, 1047 ЦКУ", ans: 1,
-        tea: "Запитайте за чаєм: «Чому відео розпакування посилки й опис вкладення на пошті допомагають чесним людям, але страшенно не подобаються хитрунам?»" },
-      { key: 10, title: "Ключ 10 · Довіреність і межі відповідальності", ref: "Розділ 10 (стор. 41–44), ст. 247 ЦКУ, ст. 8 УВЗ", ans: 1,
+      { key: 7, title: "Ключ 7 · Карта Годинників (14 / 10 / 15–30 / 0 днів)", ref: "Розділ 7 (стор. 29–32), КУпАП, ЦПК, ст. 24, 29, 38 і 44 УВЗ",
+        tea: "Пограйте у 30-секундний «Світлофор строків»: покупка в магазині (14 дн.), постанова про штраф (10 дн.), ухвала/апеляція (15/30 дн.), вексель після передачі (0 дн. — думати ДО підпису!)." },
+      { key: 8, title: "Ключ 8 · «Підпиши кожну монетку» (Призначення платежу)", ref: "Розділ 8 (стор. 33–36), ст. 264, 534, 1212 ЦКУ",
+        tea: "Запитайте за чаєм: «Чому підписати призначення грошового переказу — це те саме, що написати точну адресу й інструкцію на посилці перед відправленням?»" },
+      { key: 9, title: "Ключ 9 · Форми угод та «Гарячий слід доказів»", ref: "Розділ 9 (стор. 37–40), ст. 206–220, 547, 1047 ЦКУ",
+        tea: "Запитайте за чаєм: «Чому відео розпакування посилки й опис вкладення на пошті допомагають чесним гравцям, але страшенно дратують хитрунів?»" },
+      { key: 10, title: "Ключ 10 · Довіреність і межі відповідальності", ref: "Розділ 10 (стор. 41–44), ст. 245, 247–249 ЦКУ, ст. 8 УВЗ",
         tea: "Запитайте за чаєм: «Якби ти доручав(ла) другу сходити замість тебе в бібліотеку — яку дату і які три точні межі ти записав(ла) б у довіреності?»" }
     ];
 
-    // Live Contract X-Ray Rules (for real contracts pasted by parents)
     const XRAY_RULES = [
       {
-        id: "unilateral",
         level: "high",
         title: "Одностороння зміна тарифів, ціни або відсотків",
         pattern: /(односторонн[а-яіїєґ]+\s+(?:порядку\s+)?(?:змін|підвищ|перегляд)[а-яіїєґ]*|змінювати\s+(?:тарифи|ціну|ставку|умови)\s+без\s+(?:попередн|згод)|підвищувати\s+відсотков)/gi,
         clientRisk: "Кредитор або сервіс зможе самовільно підняти ціну чи ставку, поставивши сім’ю перед фактом.",
-        companyWeakness: "Для споживачів одностороннє збільшення фіксованої ставки й несправедливі умови прямо визнаються нікчемними в суді.",
-        law: "ч. 4 ст. 1056-1, ст. 525, 651 ЦК України; ст. 18 ЗУ «Про захист прав споживачів».",
+        companyWeakness: "Для споживачів одностороннє збільшення фіксованої ставки й несправедливі умови визнаються нікчемними в суді.",
+        law: "ч. 4 ст. 1056-1, ст. 525, 651 ЦКУ; ст. 18 ЗУ «Про захист прав споживачів».",
         fix: "Допишіть застереження: «Одностороння зміна тарифів і умов без моєї попередньої письмової згоди не допускається»."
       },
       {
-        id: "site_rules",
         level: "high",
-        title: "Приєднання до непідписаних «Правил на сайті» (500 сторінок)",
-        pattern: /(публічн[а-яіїєґ]+\s+(?:правил|умов|оферт)[а-яіїєґ]*\s+на\s+сайт|ознайомлен[а-яіїєґ]+\s+з\s+правилами\s+на\s+сайт|правила\s+надання\s+послуг\s+розміщен[а-яіїєґ]+\s+на\s+сайт|500[\s-]*сторінков)/gi,
-        clientRisk: "Реальні штрафи, пені й комісії заховані на вебсторінці, яку установа може тихо відредагувати завтра.",
+        title: "Приєднання до непідписаних «Правил на сайті»",
+        pattern: /(публічн[а-яіїєґ]+\s+(?:правил|умов|оферт)[а-яіїєґ]*\s+на\s+сайт|ознайомлен[а-яіїєґ]+\s+з\s+правилами\s+на\s+сайт|500[\s-]*сторінков)/gi,
+        clientRisk: "Реальні штрафи, пені й комісії заховані на вебсторінці, яку установа може тихо змінити завтра.",
         companyWeakness: "Велика Палата Верховного Суду (справа № 342/180/17) вказала: непідписані споживачем таблиці тарифів на сайті не вважаються погодженими.",
         law: "ст. 634 ЦКУ; постанова ВП ВС від 03.07.2019 № 342/180/17.",
-        fix: "Вимагайте видати підписаний короткий аркуш реальних тарифів або збережіть PDF актуальної сторінки з датою до підписання."
+        fix: "Вимагайте підписаний короткий аркуш реальних тарифів або збережіть PDF актуальної сторінки з датою до підписання."
       },
       {
-        id: "silent_accept",
         level: "high",
-        title: "Мовчазна згода або автоматичне списання (автопролонгація)",
+        title: "Мовчазна згода або автоматичне списання",
         pattern: /(мовчазн[а-яіїєґ]+\s+згод|промовч[а-яіїєґ]+|відсутність\s+заперечень\s+вважається\s+згодою|автоматичн[а-яіїєґ]+\s+(?:пролонгац|списан|продовжен)|якщо\s+не\s+відповісте)/gi,
         clientRisk: "Гроші можуть списуватися автоматично або підключиться дорожчий тариф без вашої активної згоди.",
-        companyWeakness: "Мовчання не є вираженням волі, якщо це прямо не встановлено законом або чесно погодженим пунктом договору.",
-        law: "ч. 3 ст. 205, ст. 642 ЦК України.",
-        fix: "Викреслюйте автопролонгацію, ставте ліміт інтернет-оплат і надсилайте коротке письмове заперечення при зміні умов."
+        companyWeakness: "Мовчання не є вираженням волі, якщо це прямо не встановлено законом або погодженим пунктом договору.",
+        law: "ч. 3 ст. 205, ст. 642 ЦКУ.",
+        fix: "Викреслюйте автопролонгацію, ставте ліміт інтернет-оплат і надсилайте коротке письмове заперечення."
       },
       {
-        id: "personal_data",
         level: "med",
-        title: "Безстрокова згода на передачу даних третім особам або фотозйомку",
+        title: "Безстрокова згода на передачу даних партнерам або фотозйомку",
         pattern: /(безстроков[а-яіїєґ]+\s+згод|передач[а-яіїєґ]+\s+(?:даних\s+)?(?:третім\s+особам|партнерам)|публікац[а-яіїєґ]+\s+(?:фото|відео|зображен)[а-яіїєґ]*\s+у\s+реклам)/gi,
         clientRisk: "Телефони, медичні дані чи фотографії дитини можуть опинитися в рекламних базах або у сторонніх компаній.",
-        companyWeakness: "Закон прямо гарантує право обмежити згоду в момент її надання — відмовляти через це в базовій послузі незаконно.",
-        law: "п. 11 ч. 2 ст. 8 ЗУ «Про захист персональних даних»; ст. 307–308 ЦКУ.",
-        fix: "Закресліть ці слова й допишіть «Цільовий замок» (готовий текст у вкладці «Сімейний щит»)."
+        companyWeakness: "Закон прямо гарантує право внести застереження під час надання згоди — відмовляти через це в базовій послузі незаконно.",
+        law: "п. 10 ч. 2 ст. 8 ЗУ «Про захист персональних даних»; ст. 307–308 ЦКУ.",
+        fix: "Закресліть ці слова й допишіть «Цільовий замок» (скелет № 1–2 у «Сімейному щиті»)."
       },
       {
-        id: "no_claims",
+        level: "med",
+        title: "Неповернення поданих анкет і копій після відмови",
+        pattern: /(не\s+повертаються|залишаються\s+в\s+архіві\s+при\s+відмові|копії\s+документів\s+лишаються)/gi,
+        clientRisk: "Залишені після відмови підписані анкети й копії створюють ризик спаму або шахрайських оформлень через роки.",
+        companyWeakness: "Після вичерпання мети обробки суб’єкт даних має право відкликати згоду й вимагати знищення зайвих копій.",
+        law: "ст. 641 ЦКУ; п. 5, 6, 11 ч. 2 ст. 8, ч. 2 ст. 15, ст. 16 ЗУ про ПД (ЗУ № 361-IX — для банків береться довідка про відмову).",
+        fix: "Вимагайте повернути або перекреслити пакет при відмові, або подавайте заяву за скелетом № 6 із «Сімейного щита» (у розумний строк, напр. 10 роб. днів)."
+      },
+      {
         level: "high",
-        title: "Підпис «Претензій не маю» до реальної перевірки товару чи робіт",
+        title: "Підпис «Претензій не маю» до огляду товару чи робіт",
         pattern: /(претензій\s+не\s+ма[ює]|відмовляється\s+від\s+(?:будь-яких\s+)?претензій|товар\s+отримано\s+в\s+ідеальному\s+стані\s+до\s+відкриття)/gi,
         clientRisk: "Після такого підпису вкрай важко довести, що тріщина або брак існували до передачі товару.",
-        companyWeakness: "Огляд товару й право на перевірку якості гарантовані законом, а нав’язана відмова від прав не має сили.",
+        companyWeakness: "Огляд товару й право на перевірку якості гарантовані законом.",
         law: "ст. 12, 678, 853 ЦКУ; ст. 8 ЗУ «Про захист прав споживачів».",
         fix: "Не підписуйте до огляду; якщо коробку не дають відкрити — допишіть «Отримано без перевірки, право на претензії збережено» + зніміть відео."
       },
       {
-        id: "passport_pledge",
         level: "high",
         title: "Вимога залишити паспорт у заставу",
         pattern: /(паспорт[а-яіїєґ]*\s+у\s+застав|застав[а-яіїєґ]+\s+паспорт|залишити\s+оригінал\s+паспорт)/gi,
-        clientRisk: "Втрата контролю над головним документом і ризик шахрайства з персональними даними.",
-        companyWeakness: "Це пряме адміністративне правопорушення з боку закладу.",
+        clientRisk: "Втрата контролю над головним документом і ризик шахрайства.",
+        companyWeakness: "Пряме адміністративне правопорушення з боку закладу.",
         law: "ст. 201 КУпАП; ст. 32 Конституції України.",
-        fix: "Категорично відмовтеся залишати оригінал паспорта — показуйте лише зі своїх рук або оберіть інший заклад."
+        fix: "Відмовтеся залишати оригінал — показуйте лише зі своїх рук або оберіть інший заклад."
       },
       {
-        id: "poa_defect",
         level: "med",
-        title: "Ризикові умови довіреності (без дати / заборона скасування / ненотаріальне передоручення)",
+        title: "Ризикові умови довіреності (без дати / заборона скасування / передоручення від руки)",
         pattern: /(без\s+дати\s+видачі|скасувати\s+неможливо|відмовляється\s+від\s+права\s+скасувати\s+довіреність|передоручення\s+від\s+руки)/gi,
-        clientRisk: "Недійсна довіреність руйнує правочин або створює ілюзію, що ви не можете повернути контроль.",
-        companyWeakness: "Без дати довіреність нікчемна з першої секунди, а заборона скасування нікчемна за ЦКУ.",
-        law: "ч. 3 ст. 247, ч. 2 ст. 245, ч. 2 ст. 249 ЦК України.",
-        fix: "Перевірте дату видачі, точний перелік повноважень та нотаріальну форму передоручення."
+        clientRisk: "Недійсна довіреність руйнує правочин або створює ілюзію втрати контролю.",
+        companyWeakness: "Без дати довіреність нікчемна, заборона скасування нікчемна, а передоручення за загальним правилом потребує нотаріуса (вузькі винятки — ч. 4 ст. 245 ЦКУ).",
+        law: "ч. 3 ст. 247, ч. 2 і 4 ст. 245, ч. 2 ст. 249 ЦКУ.",
+        fix: "Перевірте дату видачі, межі повноважень та нотаріальну форму передоручення."
       },
       {
-        id: "bill_myth",
         level: "high",
-        title: "Борговий папір (бланк суворої звітності) або міф про «72 години»",
-        pattern: /(боргов[а-яіїєґ]+\s+(?:папір|розписк|зобов)[а-яіїєґ]*|бланк[а-яіїєґ]*\s+суворої\s+звітності|вексел[а-яіїєґ]*|72\s+годин[а-яіїєґ]*\s+на\s+(?:скасуван|розірван))/gi,
-        clientRisk: "Боргові папери (розписки, фінансові зобов’язання та цінні папери на бланках суворої звітності) створюють суворий борг; після їх підписання й передачі жодних «72 годин на скасування» не існує.",
-        companyWeakness: "Цінні боргові папери (векселі) дійсні лише на спеціальних бланках суворої звітності, а за підпис без повноважень відповідає особисто підписант (ст. 8 УВЗ).",
-        law: "ст. 8, 24, 29, 38 УВЗ; ЗУ № 2374-III.",
-        fix: "Ніколи не підписуйте боргові папери чи бланки суворої звітності «для форми» — перевіряйте кожен реквізит ДО підпису."
+        title: "Вексель або міф про «72 години на скасування»",
+        pattern: /(вексел[а-яіїєґ]*|72\s+годин[а-яіїєґ]*\s+на\s+(?:скасуван|розірван))/gi,
+        clientRisk: "Після підписання й передачі векселя жодних «72 годин на розірвання» не існує.",
+        companyWeakness: "За підпис на векселі без повноважень відповідає особисто сам підписант (ст. 8 УВЗ).",
+        law: "ст. 8, 24, 29, 38 і 44 УВЗ; ЗУ № 2374-III.",
+        fix: "Ніколи не підписуйте вексель «для форми» — перевіряйте кожен реквізит ДО підпису."
       }
     ];
 
     const SAMPLE_CONTRACTS = {
-      bank: "ЗАЯВА-ПРИЄДНАННЯ ДО БАНКІВСЬКОГО ОБСЛУГОВУВАННЯ\n1. Підписанням цієї сторінки Клієнт підтверджує, що ознайомлений з правилами на сайті (500-сторінкові Публічні Правила на сайті банку) і погоджується з усіма тарифами.\n2. Банк має право в односторонньому порядку змінювати тарифи без попередньої згоди Клієнта та підвищувати відсоткову ставку.\n3. У разі надіслання SMS про новий тариф, якщо не відповісте протягом 3 днів, відсутність заперечень вважається згодою на автоматичне списання.\n4. Клієнт надає безстрокову згоду на передачу даних третім особам та партнерам банку.",
-      clinic: "АНКЕТА ПАЦІЄНТА / УЧАСНИКА СПОРТИВНОЇ СЕКЦІЇ\n1. Для проходу на територію закладу батьки зобов’язані залишити оригінал паспорта у заставу на рецепції.\n2. Ставлячи підпис, батьки надають безстрокову згоду на передачу даних партнерам та безумовну згоду на публікацію фото у рекламі закладу.\n3. При підключенні абонемента діє автоматичне продовження щомісяця без додаткового повідомлення.",
-      delivery: "АКТ ПРИЙМАННЯ ТА ДОВІРЕНІСТЬ\n1. Замовник підписує «товар отримано в ідеальному стані до відкриття коробки, претензій не маю».\n2. Представник діє на підставі довіреності без дати видачі, у якій зазначено, що довіритель відмовляється від права скасувати довіреність.\n3. На забезпечення оплати Замовник підписує борговий папір на бланку суворої звітності (менеджер усно повідомив, що є 72 години на скасування)."
+      bank: "ЗАЯВА-ПРИЄДНАННЯ ДО БАНКІВСЬКОГО ОБСЛУГОВУВАННЯ\n1. Підписанням цієї сторінки Клієнт підтверджує, що ознайомлений з правилами на сайті (500-сторінкові Публічні Правила на сайті банку).\n2. Банк має право в односторонньому порядку змінювати тарифи без попередньої згоди Клієнта та підвищувати відсоткову ставку.\n3. Якщо не відповісте протягом 3 днів після SMS, відсутність заперечень вважається згодою на автоматичне списання.\n4. Клієнт надає безстрокову згоду на передачу даних третім особам та партнерам.",
+      clinic: "АНКЕТА ПАЦІЄНТА / УЧАСНИКА ГУРТКА\n1. Для проходу на територію закладу батьки зобов’язані залишити оригінал паспорта у заставу.\n2. Ставлячи підпис, батьки надають безстрокову згоду на передачу даних партнерам та публікацію фото у рекламі.\n3. У разі відмови у записі всі подані анкети й копії документів лишаються в архіві й не повертаються.",
+      delivery: "АКТ ПРИЙМАННЯ ТА ДОВІРЕНІСТЬ\n1. Замовник підписує «товар отримано в ідеальному стані до відкриття коробки, претензій не маю».\n2. Представник діє за довіреністю без дати видачі, де зазначено «відмовляється від права скасувати довіреність» та зроблено передоручення від руки.\n3. Замовник підписує вексель (менеджер усно повідомив, що є 72 години на скасування)."
     };
 
-    // =========================================================================
-    // STORAGE & DATA MERGE (Same-Device Sync + Shared Link Reports)
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+    const EXP_BEHAVIORS = [
+      { id: "b1", label: "Поставили «Цільовий замок» (застереження) в анкеті клініки, школи чи гуртка" },
+      { id: "b2", label: "Забрали назад анкети/копії або взяли письмову довідку при відмові в послузі" },
+      { id: "b3", label: "Перевірили дату й повноваження довіреності або відмовилися давати паспорт у заставу" },
+      { id: "b4", label: "Чітко підписали «Призначення платежу» (період, показники, без визнання старих боргів)" }
+    ];
+
+    function escapeHtml(s) {
+      return String(s).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
     }
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -542,13 +578,27 @@
     }
     function copyById(id) {
       const el = document.getElementById(id);
-      copyText(el.value !== undefined ? el.value : el.textContent, "Формулу скопійовано!");
+      copyText(el.value !== undefined ? el.value : el.textContent, "Скелет скопійовано! Наповніть його своїми даними.");
     }
     function switchTab(id, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       if (btn) btn.classList.add("active");
+    }
+
+    function unlockParentSpace(silent) {
+      const val = (document.getElementById("gateInput").value || "").trim().toLowerCase();
+      if (!silent && val !== "сувій" && val !== "suviy" && val !== "золотий сувій") {
+        document.getElementById("gateErr").textContent = "Підказка: введіть слово «сувій».";
+        return;
+      }
+      try { sessionStorage.setItem("zs_parent_unlocked", "1"); } catch (e) {}
+      document.getElementById("parentGate").style.display = "none";
+      document.getElementById("parentWorkspace").style.display = "block";
+      renderChildrenList();
+      renderChildDetail();
+      renderExperiment();
     }
 
     function b64UrlToUtf8(b64) {
@@ -558,16 +608,6 @@
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder().decode(bytes);
-    }
-    function zsSign(b64) {
-      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
-      const s = b64 + "|ZS-HONEST-2026";
-      for (let i = 0; i < s.length; i++) {
-        const ch = s.charCodeAt(i);
-        h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
-        h2 ^= (ch + i); h2 = Math.imul(h2, 0x85ebca6b);
-      }
-      return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0")).toUpperCase().slice(0, 10);
     }
 
     function getAllChildRecords() {
@@ -601,92 +641,61 @@
       const msgEl = document.getElementById("parentImportMsg");
       if (!token) { if (!fromUrl) msgEl.innerHTML = `<span style="color:#8B1E1E;">Вставте посилання від дитини.</span>`; return; }
 
-      const dot = token.lastIndexOf(".");
-      if (dot === -1) { msgEl.innerHTML = `<span style="color:#8B1E1E;">Невірний формат посилання.</span>`; return; }
+      const b64 = token.includes(".") ? token.slice(0, token.lastIndexOf(".")) : token;
       let p;
-      try { p = JSON.parse(b64UrlToUtf8(token.slice(0, dot))); } catch (e) { msgEl.innerHTML = `<span style="color:#8B1E1E;">Не вдалося розшифрувати звіт.</span>`; return; }
-      if (!p || !Array.isArray(p.a)) { msgEl.innerHTML = `<span style="color:#8B1E1E;">Пошкоджені дані звіту.</span>`; return; }
+      try { p = JSON.parse(b64UrlToUtf8(b64)); } catch (e) { msgEl.innerHTML = `<span style="color:#8B1E1E;">Не вдалося розшифрувати посилання.</span>`; return; }
+      if (!p) return;
 
-      // Convert canonical indices back to 1 (ok) / 0 (review) / -1 (skip)
-      const normAnswers = TOPICS_GUIDE.map((tg, i) => {
-        const val = typeof p.a[i] === "number" ? p.a[i] : -1;
-        if (val === -1) return -1;
-        return val === tg.ans ? 1 : 0;
-      });
-      const leaves = Array.isArray(p.lv) ? p.lv : Array(10).fill(0);
+      let normAnswers = Array(10).fill(-1);
+      if (p.v === 17 && Array.isArray(p.k)) {
+        normAnswers = p.k.map((v, i) => v === 1 ? 1 : ((Array.isArray(p.km) && p.km[i] > 0) ? 0 : -1));
+      } else if (Array.isArray(p.a)) {
+        const canon = [1, 2, 1, 0, 2, 1, 0, 1, 1, 1];
+        normAnswers = TOPICS_GUIDE.map((_, i) => p.a[i] === -1 || typeof p.a[i] !== "number" ? -1 : (p.a[i] === canon[i] ? 1 : 0));
+      }
+
       const done = normAnswers.filter(x => x !== -1).length;
       const correct = normAnswers.filter(x => x === 1).length;
-
       const rec = {
-        id: "k10_" + String(p.cd || p.n || "child").toLowerCase().trim(),
+        id: "k10_" + String(p.n || "child").toLowerCase().trim(),
         trainer: p.t || "k10",
-        trainerTitle: "«Це ти чи не ти?» (10 Золотих Ключів)",
-        name: p.n || "Дитина",
-        cls: p.c || "Дім",
-        code: p.cd || "",
-        done, correct, total: TOPICS_GUIDE.length,
-        hints: Array.isArray(p.h) ? p.h.reduce((a, b) => a + b, 0) : 0,
+        trainerTitle: "«Це ти чи не ти?» (10 Ключів + Майстер)",
+        name: p.n || "Юний Гравець",
+        cls: p.c || "Сім’я",
+        done, correct, total: 10,
+        masterKey: !!p.m,
+        notchesCount: p.nt || 0,
         answers: normAnswers,
-        leaves,
         ts: p.ts || Date.now()
       };
       saveParentRecord(rec);
       selectedChildId = rec.id;
-      msgEl.innerHTML = `<span style="color:#164E31;"><strong>✓ Результат дитини додано:</strong> ${escapeHtml(rec.name)} (${escapeHtml(rec.cls)}).</span>`;
+      msgEl.innerHTML = `<span style="color:#164E31;"><strong>✓ Карту розуміння додано:</strong> ${escapeHtml(rec.name)}.</span>`;
       if (!fromUrl) document.getElementById("parentLinkInput").value = "";
       renderChildrenList();
       renderChildDetail();
     }
 
-    function importParentLink() {
-      ingestParentToken(document.getElementById("parentLinkInput").value, false);
-    }
-
-    function findChildByIdentifier() {
-      const q = document.getElementById("childIdInput").value.trim().toLowerCase();
-      const msgEl = document.getElementById("parentImportMsg");
-      if (q.length < 2) { msgEl.innerHTML = `<span style="color:#8B1E1E;">Введіть ім’я, прізвище або код дитини.</span>`; return; }
-      const all = getAllChildRecords();
-      const hit = all.find(r =>
-        (r.name && r.name.toLowerCase().includes(q)) ||
-        (r.code && r.code.toLowerCase() === q)
-      );
-      if (hit) {
-        selectedChildId = hit.id;
-        msgEl.innerHTML = `<span style="color:#164E31;"><strong>✓ Знайдено профіль:</strong> ${escapeHtml(hit.name)} (${escapeHtml(hit.cls)}).</span>`;
-        renderChildrenList();
-        renderChildDetail();
-      } else {
-        msgEl.innerHTML = `<span style="color:#7C5112;">На цьому пристрої ще немає проходження для «${escapeHtml(q)}». Якщо дитина займалася зі свого телефона — попросіть її натиснути «Відправити батькам» і надіслати посилання сюди.</span>`;
-      }
-    }
-
+    function importParentLink() { ingestParentToken(document.getElementById("parentLinkInput").value, false); }
     function selectChild(id) { selectedChildId = id; renderChildrenList(); renderChildDetail(); }
-
-    function buildDrillUrl(keyNum) {
-      let base = "konstruktor_v7.html";
-      try { base = new URL("konstruktor_v7.html", window.location.href).href; } catch (e) {}
-      return `${base}?drill=${keyNum}`;
-    }
 
     function renderChildrenList() {
       const all = getAllChildRecords();
       const el = document.getElementById("childrenList");
       if (!all.length) {
-        el.innerHTML = `<p class="hint">Поки що немає збережених проходжень. Щойно дитина пройде хоча б 1 рівень на цьому пристрої або надішле вам посилання — її картка з’явиться тут автоматично.</p>`;
+        el.innerHTML = `<p class="hint">Поки що немає збережених проходжень на цьому пристрої. Щойно дитина відкриє хоча б один ключ у «Дворі розслідувань» або надішле посилання — картка з’явиться тут автоматично.</p>`;
         return;
       }
-      if (!selectedChildId) selectedChildId = all[0].id;
+      if (!selectedChildId || !all.some(r => r.id === selectedChildId)) selectedChildId = all[0].id;
       el.innerHTML = all.map(r => {
-        const ratio = r.done ? r.correct / r.done : 0;
-        const badge = ratio >= 0.85 ? { cls: "pill-ok", txt: "Впевнено розуміє" } : (ratio >= 0.6 ? { cls: "pill-warn", txt: "Є 1–3 теми на розбір" } : { cls: "pill-err", txt: "Потребує підтримки" });
+        const lbl = r.correct >= 8 ? { cls: "pill-ok", txt: "Впевнено орієнтується" } : (r.done > 0 ? { cls: "pill-warn", txt: "У процесі відкриттів" } : { cls: "pill-warn", txt: "Старт" });
         return `
           <div class="child-card ${r.id === selectedChildId ? "active" : ""}" onclick="selectChild('${escapeHtml(r.id)}')">
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <strong>${escapeHtml(r.name)}</strong>
-              <span class="pill ${badge.cls}">${badge.txt}</span>
+              <span class="pill ${lbl.cls}">${lbl.txt}</span>
             </div>
-            <div class="hint" style="margin-top:3px;">${escapeHtml(r.cls || "Дім")}${r.code ? " · Код " + escapeHtml(r.code) : ""} · Пройдено тем: ${r.done} із ${r.total}</div>
+            <div class="hint" style="margin-top:3px;">Ключів: ${r.correct} із 10${r.masterKey ? " + ★ Майстер" : ""}${r.notchesCount ? " · Зарубок: " + r.notchesCount : ""}</div>
           </div>`;
       }).join("");
     }
@@ -698,57 +707,31 @@
       if (!rec) return;
 
       const ansArr = Array.isArray(rec.answers) ? rec.answers : Array(10).fill(-1);
-      const leavesArr = Array.isArray(rec.leaves) ? rec.leaves : Array(10).fill(0);
-
-      const weakTopics = [];
+      const reviewTopics = [];
       const strongTopics = [];
-      const leavesTopics = [];
-
       TOPICS_GUIDE.forEach((tg, i) => {
         if (ansArr[i] === 1) strongTopics.push(tg);
-        else if (ansArr[i] === 0) weakTopics.push(tg);
-        if ((leavesArr[i] || 0) > 0) leavesTopics.push({ tg, cnt: leavesArr[i] });
+        else reviewTopics.push(tg);
       });
-
-      const leavesBanner = leavesTopics.length
-        ? `<div class="topic-row" style="background:#EFF6FF;border-left:4px solid #2563EB;">
-            <strong>💬 Спокійна порада батькам:</strong> під час тем
-            ${leavesTopics.map(x => `«Ключ ${x.tg.key}» (${x.cnt}×)`).join(", ")}
-            екран тренажера згортався. Не сварячи дитину, просто поставте їй одне тепле запитання за чаєм із цих тем — так ви одразу побачите, чи справді все зрозуміло.
-           </div>` : "";
-
-      const weakHtml = weakTopics.length
-        ? `<h3 style="margin:14px 0 8px;color:var(--bronze);">🌿 Над чим варто спокійно попрацювати разом (${weakTopics.length})</h3>` +
-          weakTopics.map(tg => `
-            <div class="topic-row review">
-              <strong>${escapeHtml(tg.title)}</strong><br>
-              <span class="hint">Де перечитати в книзі «Це ти чи не ти?»: <strong>${escapeHtml(tg.ref)}</strong></span>
-              <div class="tea-box"><strong>☕ Як легко обговорити вдома за 3 хвилини:</strong> ${escapeHtml(tg.tea)}</div>
-              <div class="btn-row" style="margin-top:8px;">
-                <a class="btn btn-sm" href="${escapeHtml(buildDrillUrl(tg.key))}">🎯 Відкрити дитині міні-тренажер (Ключ № ${tg.key})</a>
-                <button type="button" class="btn btn-sm btn-outline" onclick="copyText('${escapeHtml(buildDrillUrl(tg.key))}', 'Посилання на міні-тренажер скопійовано!')">🔗 Скопіювати посилання</button>
-              </div>
-            </div>`).join("")
-        : `<div class="topic-row ok"><strong>Чудовий результат!</strong> Усі пройдені теми дитина зрозуміла впевнено й без труднощів.</div>`;
-
-      const strongHtml = strongTopics.length
-        ? `<h3 style="margin:14px 0 8px;color:var(--ok-tx);">✅ Теми, які дитина вже впевнено розуміє (${strongTopics.length})</h3>` +
-          strongTopics.map(tg => `<div class="topic-row ok"><strong>${escapeHtml(tg.title)}</strong> — впевнено застосовує!</div>`).join("")
-        : "";
 
       box.innerHTML = `
         <span class="badge">Карта розуміння · Без числових оцінок</span>
-        <h2 style="margin-bottom:4px;">${escapeHtml(rec.name)} (${escapeHtml(rec.cls || "Дім")})</h2>
-        <p class="hint" style="margin-top:0;">Пройдено тем: <strong>${rec.done} із ${rec.total}</strong> · Використано вбудованих підказок для роздумів: <strong>${rec.hints || 0}</strong></p>
-        ${leavesBanner}
-        ${weakHtml}
-        ${strongHtml}
+        <h2 style="margin-bottom:4px;">${escapeHtml(rec.name)}</h2>
+        <p class="hint" style="margin-top:0;">Опановано ключів: <strong>${rec.correct} із 10</strong>${rec.masterKey ? " + <strong>Бонусний Майстер-Ключ</strong>" : ""}${rec.notchesCount ? ` · Зарубок у часі: <strong>${rec.notchesCount}</strong>` : ""}</p>
+        ${strongTopics.length ? `<h3 style="margin:12px 0 8px;color:var(--ok-tx);">🔑 Уже опановано (${strongTopics.length})</h3>` + strongTopics.map(tg => `<div class="topic-row ok"><strong>${escapeHtml(tg.title)}</strong></div>`).join("") : ""}
+        ${reviewTopics.length ? `<h3 style="margin:14px 0 8px;color:var(--bronze);">☕ Теми для теплих розмов і свіжих справ (${reviewTopics.length})</h3>` + reviewTopics.map(tg => `
+          <div class="topic-row review">
+            <strong>${escapeHtml(tg.title)}</strong><br>
+            <span class="hint">У книзі «Це ти чи не ти?»: <strong>${escapeHtml(tg.ref)}</strong></span>
+            <div class="tea-box"><strong>☕ Запитання за чаєм (3 хв):</strong> ${escapeHtml(tg.tea)}</div>
+            <div class="btn-row" style="margin-top:8px;">
+              <a class="btn btn-sm" href="konstruktor_v7.html?key=${tg.key}">🗝️ Відкрити свіжу справу (Ключ № ${tg.key})</a>
+            </div>
+          </div>`).join("") : ""}
       `;
     }
 
-    // =========================================================================
-    // TAB 2: LIVE CONTRACT X-RAY SCANNER
-    // =========================================================================
+    // TAB 2: X-RAY
     function loadSampleContract(key) {
       document.getElementById("contractInput").value = SAMPLE_CONTRACTS[key] || "";
       runContractXray();
@@ -761,10 +744,8 @@
         out.innerHTML = `<div class="card"><p class="hint" style="margin:0;">Вставте текст договору або натисніть одну з кнопок «Зразок» вище.</p></div>`;
         return;
       }
-
       let highlighted = escapeHtml(raw);
       const findings = [];
-
       XRAY_RULES.forEach(rule => {
         const matches = raw.match(rule.pattern);
         if (matches && matches.length) {
@@ -779,7 +760,7 @@
         : `<span class="pill pill-err">Виявлено зон підвищеної уваги: ${findings.length}</span>`;
 
       const cardsHtml = findings.length === 0
-        ? `<p class="hint">У тексті не знайдено стандартних фраз-пасток, але перед підписом усе одно перевірте: 1) дату і повноваження підписанта; 2) кінцеву суму та валюту; 3) умови розірвання договору.</p>`
+        ? `<p class="hint">Явних фраз-пасток не знайдено, але перед підписом перевірте дату, повноваження підписанта, кінцеву суму та умови розірвання.</p>`
         : findings.map((f, idx) => `
             <div class="finding-card ${f.rule.level === "med" ? "med" : ""}">
               <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -787,10 +768,10 @@
                 <span class="pill ${f.rule.level === "high" ? "pill-err" : "pill-warn"}">${f.rule.level === "high" ? "Високий ризик" : "Увага"}</span>
               </div>
               <div class="hint" style="margin:5px 0;">Знайдено в тексті: <em>«${escapeHtml(f.matches.join("», «"))}»</em></div>
-              <div style="font-size:0.9rem;margin-bottom:4px;"><strong>Ризик для вас (споживача):</strong> ${escapeHtml(f.rule.clientRisk)}</div>
-              <div style="font-size:0.9rem;margin-bottom:4px;"><strong>Слабке місце установи (ваш аргумент):</strong> ${escapeHtml(f.rule.companyWeakness)}</div>
-              <div style="font-size:0.86rem;color:var(--emerald);margin-bottom:6px;"><strong>Норма права:</strong> ${escapeHtml(f.rule.law)}</div>
-              <div style="background:var(--soft);padding:8px 11px;border-radius:8px;font-size:0.88rem;"><strong>✅ Як діяти:</strong> ${escapeHtml(f.rule.fix)}</div>
+              <div style="font-size:0.9rem;margin-bottom:4px;"><strong>Ризик для вас:</strong> ${escapeHtml(f.rule.clientRisk)}</div>
+              <div style="font-size:0.9rem;margin-bottom:4px;"><strong>Слабке місце установи:</strong> ${escapeHtml(f.rule.companyWeakness)}</div>
+              <div style="font-size:0.85rem;color:var(--emerald);margin-bottom:6px;"><strong>Норма права:</strong> ${escapeHtml(f.rule.law)}</div>
+              <div style="background:var(--soft);padding:8px 11px;border-radius:8px;font-size:0.87rem;"><strong>✅ Як діяти:</strong> ${escapeHtml(f.rule.fix)}</div>
             </div>`).join("");
 
       out.innerHTML = `
@@ -800,21 +781,60 @@
             ${summaryBadge}
           </div>
           <div class="scan-preview">${highlighted}</div>
-          <h3 style="margin:12px 0 8px;">Розбір ризиків і слабких місць для обох сторін</h3>
+          <h3 style="margin:12px 0 8px;">Розбір ризиків і норм (v17)</h3>
           ${cardsHtml}
-        </div>
-      `;
+        </div>`;
+    }
+
+    // TAB 4: ANONYMOUS 14-DAY FAMILY EXPERIMENT
+    function loadExp() {
+      try {
+        const raw = localStorage.getItem(EXP_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const code = "FAM-" + Math.floor(1000 + Math.random() * 9000);
+      const obj = { code, d0: {}, d14: {} };
+      try { localStorage.setItem(EXP_KEY, JSON.stringify(obj)); } catch (e) {}
+      return obj;
+    }
+
+    function renderExperiment() {
+      const exp = loadExp();
+      document.getElementById("anonFamilyCode").textContent = exp.code;
+      document.getElementById("expRows").innerHTML = EXP_BEHAVIORS.map(b => `
+        <div class="exp-row">
+          <div><strong>${escapeHtml(b.label)}</strong></div>
+          <label style="cursor:pointer;white-space:nowrap;"><input type="checkbox" ${exp.d0[b.id] ? "checked" : ""} onchange="toggleExp('d0','${b.id}',this.checked)" /> День 0 (до книги)</label>
+          <label style="cursor:pointer;white-space:nowrap;color:var(--emerald);font-weight:700;"><input type="checkbox" ${exp.d14[b.id] ? "checked" : ""} onchange="toggleExp('d14','${b.id}',this.checked)" /> День 14 (після)</label>
+        </div>`).join("");
+    }
+
+    function toggleExp(dayKey, bid, val) {
+      const exp = loadExp();
+      exp[dayKey][bid] = val;
+      try { localStorage.setItem(EXP_KEY, JSON.stringify(exp)); } catch (e) {}
+    }
+
+    function copyExperimentSummary() {
+      const exp = loadExp();
+      const c0 = EXP_BEHAVIORS.filter(b => exp.d0[b.id]).length;
+      const c14 = EXP_BEHAVIORS.filter(b => exp.d14[b.id]).length;
+      const summary = `Золотий Сувій · Анонімний сімейний експеримент (${exp.code})\nДень 0: ${c0}/4 · День 14: ${c14}/4\n` +
+        EXP_BEHAVIORS.map((b, i) => `${i+1}) ${b.label}: День 0=${exp.d0[b.id]?"Так":"Ні"} → День 14=${exp.d14[b.id]?"Так":"Ні"}`).join("\n");
+      copyText(summary, "Анонімний підсумок скопійовано!");
     }
 
     // Boot
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const zvit = params.get("zvit");
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem("zs_parent_unlocked") === "1"; } catch (e) {}
       if (zvit) {
+        unlockParentSpace(true);
         ingestParentToken(zvit, true);
-      } else {
-        renderChildrenList();
-        renderChildDetail();
+      } else if (unlocked) {
+        unlockParentSpace(true);
       }
     })();
   </script>
